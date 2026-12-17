@@ -1,0 +1,48 @@
+{
+ "formulajs": "4.6.1",
+ "out": [
+  {
+   "input": {
+    "price": 100,
+    "cost": 40,
+    "commission": 5,
+    "payFee": 0.6,
+    "ads": 15,
+    "returnRate": 25,
+    "logistics": 8
+   },
+   "formulajs": 7.8,
+   "core": 7.8,
+   "match": true
+  },
+  {
+   "input": {
+    "price": 59,
+    "cost": 18,
+    "commission": 0,
+    "payFee": 0.6,
+    "ads": 22.5,
+    "returnRate": 40,
+    "logistics": 4
+   },
+   "formulajs": -0.09,
+   "core": -0.09,
+   "match": true
+  },
+  {
+   "input": {
+    "price": 199,
+    "cost": 70,
+    "commission": 2.8,
+    "payFee": 0,
+    "ads": 20,
+    "kol": 27.5,
+    "returnRate": 50,
+    "logistics": 10
+   },
+   "formulajs": -50.45,
+   "core": -50.45,
+   "match": true
+  }
+ ]
+}

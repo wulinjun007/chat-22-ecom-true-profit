@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真实电商利润台 · 对话 22：平台费、广告、退货之后一件商品还剩多少</title><meta name="description" content="按对话 22 的公式算单品净利润：五个平台费率预设、利润瀑布图、退货率敏感度、保本退货率和保本广告费率、SKU 体检，附可下载的带公式 Excel 模型。">
+<link rel="stylesheet" href="styles.css"></head><body>
+<div class="mast"><div class="line"><span>对话 22 · 利润版</span><span>来源：用户 Grok 对话，未独立核验</span><span>费率均为建议值</span></div>
+<p class="name">真实电商利润台</p><div class="rule2"></div></div>
+<div class="top"><div class="in"><span class="brand">利润台</span><nav><a href="#s01"><i>01</i>方案</a><a href="#s02"><i>02</i>AI 思维</a><a href="#s03"><i>03</i>仓库</a><a href="#s04"><i>04</i>第一性</a><a href="#tool"><i>05</i>利润台</a><a href="#s06"><i>06</i>100×</a><a href="#s07"><i>07</i>风险</a><a href="#s08"><i>08</i>模型</a><a href="#s09"><i>09</i>去 AI 味</a><a href="#verify"><i>10</i>验证</a></nav></div></div>
+<header class="hero">
+<div>
+<p class="kick">头版 · 单品账本</p>
+<h1>卖 100 元，到手 7.8 元；<br>退货率再升 8 个点就亏</h1>
+<p class="dek">对话给了一个示例却没给结果。按它自己的公式算：售价 100、采购 40、佣金 5%、广告 15%、退货率 25%、物流 8 元，净利润 7.8 元；退货率到 33.26% 归零。</p>
+<dl class="quote"><div><dt>示例净利</dt><dd class="up">▲ 7.80</dd></div><div><dt>保本退货率</dt><dd>33.26%</dd></div><div><dt>每升 10 点</dt><dd class="dn">▼ 9.44</dd></div></dl>
+<div class="cols"><p>这里的数字都是按对话里的公式和参数复算的，对话本身没有给出。广告按成交额计；如果按有效收入计，净利是 11.55 元。</p><p>对话称抖音「综合 30–60%」，但它列的三项加起来是 20.6–80%。这些对不上的地方都放在「对话自检」里。</p></div>
+<a class="btn" href="#tool">打开利润台</a>
+</div>
+<figure class="fig"><img data-img="hero" alt="木桌上一叠鲑鱼粉色报纸、一台黑色计算器、几张写满字的小票和一支笔，旁边摞着三个牛皮纸快递盒"><span class="ai">AI 生成</span><figcaption>示意：算账要把报纸上的费率、计算器和快递盒放在一起看</figcaption></figure>
+</header>
+<main><section id="s01" class="sec"><header class="sh"><span class="sn">01</span><h2>专家 4 问，重写需求</h2></header><p class="note">原始需求（对话 22）：做「资产51｜真实电商利润与渠道数据库」，算清淘宝、天猫、京东、拼多多、抖音的平台费、广告、物流、退货、售后之后的真实利润，并给出各品类的利润结构。来源：用户 Grok 对话，未独立核验。</p>
+<h3>专家 4 问</h3>
+<ol><li><strong>这个数据库要回答什么问题？</strong> 对话想一次覆盖平台、品类、成本结构。真正能用的问题只有一个：这件商品在这个平台卖，扣完所有钱还剩多少，退货率到多少就亏。</li><li><strong>对话里的费率能直接用吗？</strong> 不能。费率是区间（天猫 0.5–5%、京东 1–8%、达人 10–45%），还会随类目和活动变；对话自己也说「数据为 2025–2026 年行业公开信息与报告汇总」。只能当默认值，必须让用户改。</li><li><strong>公式本身对不对？</strong> 示例没给结果，复算出 7.8 元；但公式扣了全额采购成本，又另列「二次销售损耗」，口径重叠；广告和平台费的计费基数也没写清。</li><li><strong>附件在哪？</strong> 对话提到 11 KB 的 xlsx，导出里没有。本站按公式重做了一份，并用 LibreOffice 重算核对。</li></ol>
+<h3>重写后的需求</h3>
+<ol><li>① <strong>目标</strong>：输入一件商品的售价、成本、平台、广告、退货率，立刻看到净利润、净利率、保本退货率和保本广告费率。</li><li>② <strong>口径</strong>：广告基数、平台费基数、退回商品可再卖比例都做成开关，默认值与对话一致并标明。</li><li>③ <strong>对比</strong>：同一件商品放到五个平台，费率取对话区间中值（建议值），对话没给的项明确标出。</li><li>④ <strong>敏感度</strong>：退货率 0–70% 的净利润曲线，叠上对话给的女装退货率区间。</li><li>⑤ <strong>批量与带走</strong>：贴入自己的 SKU 表找「卖得多、不赚钱」的款；下载带公式的 Excel 模型离线用。</li></ol></section>
+<section id="s02" class="sec"><header class="sh"><span class="sn">02</span><h2>四档年薪的 AI 思维（推断）</h2></header><p>同一个「算利润」的需求，不同段位的人怎么用 AI。全部为推断。</p>
+<div class="tw"><table><thead><tr><th>段位</th><th>怎么提需求</th><th>评估闭环</th><th>对抗检查</th><th>目标函数</th></tr></thead><tbody><tr><td>30–80 万</td><td>「帮我列各平台费率」，抄进表格</td><td>表格能算出数就行</td><td>不查费率出处</td><td>做完一张表</td></tr><tr><td>100–300 万</td><td>先定公式和口径，再让 AI 填默认值，自己逐项核对平台规则页</td><td>用上月真实订单回测，误差 &lt; 2 个点（建议值）</td><td>让 AI 找公式里重复扣减或漏扣的项</td><td>知道每个 SKU 赚不赚钱</td></tr><tr><td>500 万–千万</td><td>把利润拆到渠道 × 品类 × 达人，决定砍哪些款、换哪些达人</td><td>每周看利润结构变化，不只看 GMV</td><td>假设退货率再升 10 个点，现金流能撑几个月</td><td>单位经济模型为正且可复制</td></tr><tr><td>上亿</td><td>问「哪个渠道的费率结构三年后会变」</td><td>看平台政策与竞争格局</td><td>假设最大渠道封号，业务还剩多少</td><td>渠道组合的抗风险能力</td></tr></tbody></table></div>
+<p>对你最有用的是第二档的那一步：<strong>让 AI 找公式里重复扣减的项</strong>。本站就是这么发现「全额采购 + 二次销售损耗」口径重叠的（推断）。</p></section>
+<section id="s03" class="sec"><header class="sh"><span class="sn">03</span><h2>20 个真实仓库：评分、三分支、Top3 试跑</h2></header><p>每个仓库都在 GitHub 上查过最新提交和许可（查询时间 2026-12-17，上海时间）。评分：业务适配 40 + 协同 30 + 追踪恢复 20 + 维护许可 10，分数是本站判断。核实过但没列入的：apache/superset、woocommerce/woocommerce（与单品利润计算关系较远）。</p>
+<div class="tw repo"><table><thead><tr><th>#</th><th>仓库</th><th>最新提交</th><th>日期（上海）</th><th>★</th><th>许可</th><th>适配40</th><th>协同30</th><th>追踪20</th><th>维护10</th><th>总分</th><th>状态</th><th>可移植机制</th></tr></thead><tbody><tr><td>1</td><td><a href="https://github.com/duckdb/duckdb">duckdb/duckdb</a></td><td>91843ab</td><td>2026-12-17 02:41</td><td>44046</td><td>MIT</td><td>30</td><td>24</td><td>16</td><td>10</td><td>80</td><td>实测通过</td><td>直接用 SQL 查 CSV / Excel 导出：把订单表按 SKU、平台汇总利润</td></tr><tr><td>2</td><td><a href="https://github.com/formulajs/formulajs">formulajs/formulajs</a></td><td>d2eb307</td><td>2026-11-17 20:09</td><td>825</td><td>MIT（LICENSE 原文）</td><td>32</td><td>22</td><td>14</td><td>9</td><td>77</td><td>实测通过</td><td>Excel 函数的 JS 实现：网页里的算法和 Excel 公式用同一套函数</td></tr><tr><td>3</td><td><a href="https://github.com/exceljs/exceljs">exceljs/exceljs</a></td><td>5bed18b</td><td>2024-01-12 21:48</td><td>15536</td><td>MIT</td><td>32</td><td>24</td><td>14</td><td>6</td><td>76</td><td>实测通过</td><td>生成带公式、样式的 xlsx：输入格标黄，结果格写公式</td></tr><tr><td>4</td><td><a href="https://github.com/handsontable/hyperformula">handsontable/hyperformula</a></td><td>00c0830</td><td>2026-12-02 16:51</td><td>2843</td><td>专有许可（LICENSE 原文：All rights reserved，须另签许可协议）</td><td>34</td><td>22</td><td>16</td><td>2</td><td>74</td><td>源码或文档可见</td><td>可嵌入的公式引擎，浏览器里直接算 Excel 公式</td></tr><tr><td>5</td><td><a href="https://github.com/beancount/beancount">beancount/beancount</a></td><td>a8dfa67</td><td>2026-12-04 10:50</td><td>6318</td><td>GPL-2.0</td><td>26</td><td>22</td><td>18</td><td>8</td><td>74</td><td>源码或文档可见</td><td>纯文本复式记账，每笔费用都有来源</td></tr><tr><td>6</td><td><a href="https://github.com/SheetJS/sheetjs">SheetJS/sheetjs</a></td><td>3f44ddd</td><td>2024-02-01 10:08</td><td>36336</td><td>Apache-2.0</td><td>30</td><td>24</td><td>14</td><td>5</td><td>73</td><td>源码或文档可见</td><td>读写各种表格格式</td></tr><tr><td>7</td><td><a href="https://github.com/pandas-dev/pandas">pandas-dev/pandas</a></td><td>3260ed1</td><td>2026-12-17 10:09</td><td>50801</td><td>BSD-3-Clause</td><td>26</td><td>22</td><td>14</td><td>10</td><td>72</td><td>源码或文档可见</td><td>表格数据分析</td></tr><tr><td>8</td><td><a href="https://github.com/evidence-dev/evidence">evidence-dev/evidence</a></td><td>83ca1e3</td><td>2026-12-17 10:46</td><td>7198</td><td>MIT</td><td>26</td><td>22</td><td>14</td><td>10</td><td>72</td><td>源码或文档可见</td><td>用 SQL + Markdown 写数据报告</td></tr><tr><td>9</td><td><a href="https://github.com/kimai/kimai">kimai/kimai</a></td><td>8db457a</td><td>2026-12-14 07:22</td><td>5217</td><td>AGPL-3.0</td><td>26</td><td>20</td><td>16</td><td>8</td><td>70</td><td>源码或文档可见</td><td>工时记录：把「售后/工时」这一项量化</td></tr><tr><td>10</td><td><a href="https://github.com/frappe/erpnext">frappe/erpnext</a></td><td>83769c0</td><td>2026-12-17 15:21</td><td>42229</td><td>GPL-3.0</td><td>24</td><td>22</td><td>16</td><td>8</td><td>70</td><td>源码或文档可见</td><td>完整 ERP：采购、库存、销售、会计</td></tr><tr><td>11</td><td><a href="https://github.com/solidtime-io/solidtime">solidtime-io/solidtime</a></td><td>3729f7d</td><td>2026-12-17 09:25</td><td>9184</td><td>AGPL-3.0</td><td>24</td><td>20</td><td>16</td><td>8</td><td>68</td><td>源码或文档可见</td><td>现代化的工时记录</td></tr><tr><td>12</td><td><a href="https://github.com/odoo/odoo">odoo/odoo</a></td><td>e908dd0</td><td>2026-12-17 14:29</td><td>56539</td><td>LGPL-3.0（LICENSE 原文）</td><td>22</td><td>22</td><td>16</td><td>8</td><td>68</td><td>源码或文档可见</td><td>ERP / 电商一体</td></tr><tr><td>13</td><td><a href="https://github.com/streamlit/streamlit">streamlit/streamlit</a></td><td>95e35ac</td><td>2026-12-17 09:50</td><td>46802</td><td>Apache-2.0</td><td>24</td><td>20</td><td>12</td><td>10</td><td>66</td><td>源码或文档可见</td><td>Python 快速做数据小应用</td></tr><tr><td>14</td><td><a href="https://github.com/beancount/fava">beancount/fava</a></td><td>80e87ed</td><td>2026-12-13 23:21</td><td>2643</td><td>MIT</td><td>22</td><td>20</td><td>14</td><td>10</td><td>66</td><td>源码或文档可见</td><td>beancount 的网页界面</td></tr><tr><td>15</td><td><a href="https://github.com/Dolibarr/dolibarr">Dolibarr/dolibarr</a></td><td>a2d15eb</td><td>2026-12-17 07:09</td><td>7983</td><td>GPL-3.0</td><td>20</td><td>20</td><td>14</td><td>8</td><td>62</td><td>源码或文档可见</td><td>中小企业 ERP / CRM</td></tr><tr><td>16</td><td><a href="https://github.com/actualbudget/actual">actualbudget/actual</a></td><td>8962581</td><td>2026-12-17 04:47</td><td>30901</td><td>MIT</td><td>18</td><td>18</td><td>14</td><td>10</td><td>60</td><td>源码或文档可见</td><td>个人预算，信封记账法</td></tr><tr><td>17</td><td><a href="https://github.com/ActivityWatch/activitywatch">ActivityWatch/activitywatch</a></td><td>9e4ec6e</td><td>2026-12-17 06:43</td><td>20111</td><td>MPL-2.0</td><td>20</td><td>16</td><td>14</td><td>9</td><td>59</td><td>源码或文档可见</td><td>自动记录电脑使用时间</td></tr><tr><td>18</td><td><a href="https://github.com/firefly-iii/firefly-iii">firefly-iii/firefly-iii</a></td><td>b9a5f2f</td><td>2026-12-17 12:03</td><td>25513</td><td>AGPL-3.0</td><td>18</td><td>18</td><td>14</td><td>8</td><td>58</td><td>源码或文档可见</td><td>个人财务管理</td></tr><tr><td>19</td><td><a href="https://github.com/saleor/saleor">saleor/saleor</a></td><td>b53cd68</td><td>2026-12-15 19:49</td><td>23672</td><td>BSD-3-Clause</td><td>16</td><td>18</td><td>12</td><td>9</td><td>55</td><td>源码或文档可见</td><td>无头电商平台</td></tr><tr><td>20</td><td><a href="https://github.com/invoiceninja/invoiceninja">invoiceninja/invoiceninja</a></td><td>40a67c4</td><td>2026-11-29 09:00</td><td>10731</td><td>Elastic License 2.0（LICENSE 原文）</td><td>16</td><td>16</td><td>12</td><td>5</td><td>49</td><td>源码或文档可见</td><td>开票与收款</td></tr></tbody></table></div>
+<details class="cards"><summary>展开 20 张仓库评分卡（SVG）</summary><div class="rcg"><figure class="rc"><img loading="lazy" src="media/repos/01.svg" alt="duckdb/duckdb 评分卡"><figcaption>t1：duckdb 2.0.1 用 SQL 复算对话示例：净利 7.8（广告按成交额）/ 11.55（按有效收入）；退货率 0–70% 扫描，35% 起为负；保本 33.26%</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/02.svg" alt="formulajs/formulajs 评分卡"><figcaption>t2：4.6.1 版按单元格逻辑算 3 组参数，与 lib/core.js 结果一致（7.8 / −0.09 / −50.45）；注意它没有 DIVIDE、MINUS 函数，和 Excel 一样直接用运算符</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/03.svg" alt="exceljs/exceljs 评分卡"><figcaption>t3：4.4.0 版生成 2 个工作表、12 个输入、10 个公式；LibreOffice 重算后净利 7.8、保本退货率 33.26%。最近提交 2024-01</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/04.svg" alt="handsontable/hyperformula 评分卡"><figcaption>现已改为专有许可，不能随意用；维护分只给 2</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/05.svg" alt="beancount/beancount 评分卡"><figcaption>GPL-2.0</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/06.svg" alt="SheetJS/sheetjs 评分卡"><figcaption>GitHub 仓库最近提交 2024-02，项目已迁到 git.sheetjs.com</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/07.svg" alt="pandas-dev/pandas 评分卡"><figcaption>BSD-3-Clause</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/08.svg" alt="evidence-dev/evidence 评分卡"><figcaption>适合把月度利润做成报告；MIT</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/09.svg" alt="kimai/kimai 评分卡"><figcaption>AGPL-3.0</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/10.svg" alt="frappe/erpnext 评分卡"><figcaption>对个人卖家太重；GPL-3.0</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/11.svg" alt="solidtime-io/solidtime 评分卡"><figcaption>AGPL-3.0</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/12.svg" alt="odoo/odoo 评分卡"><figcaption>LGPL-3.0</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/13.svg" alt="streamlit/streamlit 评分卡"><figcaption>Apache-2.0</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/14.svg" alt="beancount/fava 评分卡"><figcaption>MIT</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/15.svg" alt="Dolibarr/dolibarr 评分卡"><figcaption>GPL-3.0</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/16.svg" alt="actualbudget/actual 评分卡"><figcaption>MIT</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/17.svg" alt="ActivityWatch/activitywatch 评分卡"><figcaption>可量化客服时长；MPL-2.0</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/18.svg" alt="firefly-iii/firefly-iii 评分卡"><figcaption>AGPL-3.0</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/19.svg" alt="saleor/saleor 评分卡"><figcaption>与国内平台店铺无关；BSD-3-Clause</figcaption></figure><figure class="rc"><img loading="lazy" src="media/repos/20.svg" alt="invoiceninja/invoiceninja 评分卡"><figcaption>Elastic License 2.0，非 OSI 开源</figcaption></figure></div></details>
+<h3>三分支流程：一笔订单之后</h3>
+<figure class="fig2"><img src="media/branches.svg" alt="三分支流程图：订单经利润台计算后，正常签收计入月度汇总；结算超时单独挂账；退货或仅退款记退货成本" loading="lazy"><figcaption>正常 / 超时 / 人工退回</figcaption></figure>
+<h3>Top3 试跑</h3>
+<div class="tw"><table><thead><tr><th>仓库</th><th>做了什么</th><th>结果</th><th>状态</th></tr></thead><tbody><tr><td>duckdb 2.0.1</td><td>trials/t1_duckdb.py：把对话示例参数建成表，用 SQL 算净利，并扫描退货率 0–70%</td><td>25% 时净利 7.8（广告按成交额）/ 11.55（按有效收入）；35% 起为负；保本 33.26%；抖音三项相加 20.6–80%</td><td>实测通过</td></tr><tr><td>formulajs 4.6.1</td><td>trials/t2_formulajs.mjs：用 PRODUCT、SUM、ROUND 按单元格逻辑算 3 组参数，和 lib/core.js 对拍</td><td>7.8 / −0.09 / −50.45，三组全部一致</td><td>实测通过</td></tr><tr><td>exceljs 4.4.0</td><td>trials/t3_exceljs.mjs 生成 xlsx；trials/t3b_recalc.sh 用 LibreOffice 无界面重算后读回</td><td>2 个工作表、12 个黄色输入格、10 个公式；重算得 有效收入 75、平台费 4.2、净利 7.8、保本退货率 33.26%。首版少了一行空行，公式整体错位，是重算时发现的</td><td>实测通过</td></tr></tbody></table></div>
+<p>复现命令：</p>
+<pre><code>python3 -m venv trials/.venv &amp;&amp; trials/.venv/bin/pip install duckdb
+trials/.venv/bin/python trials/t1_duckdb.py
+cd trials &amp;&amp; npm i @formulajs/formulajs exceljs &amp;&amp; cd ..
+node trials/t2_formulajs.mjs
+node trials/t3_exceljs.mjs &amp;&amp; bash trials/t3b_recalc.sh</code></pre>
+<h3>最值得移植的机制</h3>
+<p><strong>「公式即模型」</strong>：exceljs 把每个结果格写成 Excel 公式而不是算好的数字，用户改黄色输入格，结果自动重算；formulajs 让网页用同一套函数。网页和表格算的是同一个模型，任何一边改了口径，对拍测试会立刻报错。本站的 Excel 下载就是这样做的。</p></section>
+<section id="s04" class="sec"><header class="sh"><span class="sn">04</span><h2>第一性原理 7 问</h2></header><ol><li><strong>利润是什么？</strong> 收到并留下的钱，减去为了这笔钱花出去的所有钱。退掉的那部分不算收入。</li><li><strong>哪些钱是按成交额花的？</strong> 广告在点击和曝光时就花了，退货也收不回，所以默认按成交额算。</li><li><strong>哪些按实际成交？</strong> 达人佣金一般按确认收货结算；平台服务费是否随退款退还，各平台规则不同，做成开关。</li><li><strong>退回的货值多少？</strong> 对话默认一分不值（扣全额采购）。能二次销售的部分应回收成本，所以加了「可再卖比例」。</li><li><strong>什么决定盈亏？</strong> 示例里每升 10 个点退货率少 9.44 元，比净利 7.8 元还多；退货率是最敏感的变量。</li><li><strong>平台差异在哪？</strong> 抖音达人 + 千川可以吃掉 20–75 个点，淘宝主要是广告 15–20%。费率结构不同，适合的品类也不同。</li><li><strong>最小能做什么？</strong> 一个单品计算器 + 一个敏感度曲线 + 一份能带走的 Excel。</li></ol>
+<p><strong>结论与行动</strong>：任何品类先算保本退货率，再看自己的真实退货率离它多远；离得不到 10 个点（建议值）就先别加广告。对你的 HMI 主线，这个站更大的价值是「把复杂费用结构做成一眼看懂的可视化」这个案例本身（推断）。</p></section>
+<section id="tool" class="sec"><header class="sh"><span class="sn">05</span><h2>工具：真实电商利润台</h2></header><p>六个标签：<strong>单品利润</strong>（费率预设、口径开关、瀑布图、保本线）、<strong>平台对比</strong>、<strong>退货敏感度</strong>、<strong>SKU 体检</strong>（贴 CSV）、<strong>Excel 模型</strong>（下载带公式的 xlsx）、<strong>对话自检</strong>。数据只存在本机浏览器。</p>
+<div class="pt" id="pt">
+<div class="tabs" role="tablist" aria-label="利润版面工具">
+<button role="tab" id="t-one" aria-controls="p-one" aria-selected="true">单品利润</button>
+<button role="tab" id="t-cmp" aria-controls="p-cmp" aria-selected="false" tabindex="-1">平台对比</button>
+<button role="tab" id="t-ret" aria-controls="p-ret" aria-selected="false" tabindex="-1">退货敏感度</button>
+<button role="tab" id="t-sku" aria-controls="p-sku" aria-selected="false" tabindex="-1">SKU 体检</button>
+<button role="tab" id="t-xls" aria-controls="p-xls" aria-selected="false" tabindex="-1">Excel 模型</button>
+<button role="tab" id="t-aud" aria-controls="p-aud" aria-selected="false" tabindex="-1">对话自检</button>
+</div>
+
+<div role="tabpanel" id="p-one" aria-labelledby="t-one" class="pane">
+<p class="src">按对话的公式算一件商品到手赚多少。平台费率默认取对话区间的中值，都是建议值，请按你类目的实际费率改。来源：用户 Grok 对话，未独立核验。</p>
+<div class="one">
+<form id="pf" class="pf" autocomplete="off">
+<fieldset><legend>商品</legend>
+<label>售价（元）<input name="price" type="number" min="0" step="0.1"></label>
+<label>采购成本（元）<input name="cost" type="number" min="0" step="0.1"></label>
+<label>物流包装（元/单）<input name="logistics" type="number" min="0" step="0.1"></label>
+<label>退货率 %<input name="returnRate" type="number" min="0" max="100" step="1"></label>
+</fieldset>
+<fieldset><legend>平台</legend>
+<label>平台预设<select name="platform"><option value="custom">自定义</option><option value="taobao">淘宝</option><option value="tmall">天猫</option><option value="jd">京东 POP</option><option value="pdd">拼多多</option><option value="douyin">抖音小店</option></select></label>
+<label class="tcat" hidden>天猫类目<select name="tmallCat"><option>服饰</option><option>美妆</option><option>3C</option></select></label>
+<p class="pnote" id="pf-note" aria-live="polite"></p>
+<label>佣金 / 类目服务费 %<input name="commission" type="number" min="0" max="100" step="0.1"></label>
+<label>基础软件 / 交易服务费 %<input name="payFee" type="number" min="0" max="10" step="0.1"></label>
+<label>平台费基数<select name="feeBase"><option value="effective">有效收入</option><option value="gmv">成交额</option></select></label>
+</fieldset>
+<fieldset><legend>推广</legend>
+<label>广告费率 %<input name="ads" type="number" min="0" max="100" step="0.5"></label>
+<label>广告基数<select name="adsBase"><option value="gmv">成交额</option><option value="effective">有效收入</option></select></label>
+<p class="pnote">对话口径：平台费按有效收入（退货不收）；广告默认按成交额，因为投出去的钱退货也收不回。</p>
+<label>达人佣金 %（按有效收入）<input name="kol" type="number" min="0" max="100" step="0.5"></label>
+</fieldset>
+<fieldset><legend>退货与人工</legend>
+<label>退回商品可再卖比例 %<input name="resale" type="number" min="0" max="100" step="5"></label>
+<label>每单退货处理成本（元）<input name="returnCost" type="number" min="0" step="0.5"></label>
+<label>每单工时（分钟）<input name="laborMin" type="number" min="0" step="1"></label>
+<label>时薪（元）<input name="hourly" type="number" min="0" step="1"></label>
+</fieldset>
+<div class="row"><button type="button" class="btn" id="pf-ex">载入对话示例</button><button type="button" class="btn ghost" id="pf-reset">清空</button></div>
+</form>
+<div class="res" id="pf-res" aria-live="polite">
+<p class="kicker">净利润 / 件</p>
+<p class="big" id="r-net"></p>
+<p class="sub" id="r-margin"></p>
+<div id="r-wf" class="wf"></div>
+<table class="tick" id="r-tab"></table>
+<p class="be" id="r-be"></p>
+</div>
+</div>
+</div>
+
+<div role="tabpanel" id="p-cmp" aria-labelledby="t-cmp" class="pane" hidden>
+<p class="src">同一件商品（用「单品利润」里的售价、成本、退货率、物流）放到五个平台。费率取对话区间中值（建议值）；对话没给数字的项用下面的「补位广告费率」，并在表里标出。</p>
+<div class="row"><label>补位广告费率 %（建议值）<input id="c-fb" type="number" min="0" max="100" step="0.5" value="15"></label><label>天猫类目<select id="c-tcat"><option>服饰</option><option>美妆</option><option>3C</option></select></label></div>
+<div class="tw"><table id="c-tab" class="tick"></table></div>
+<div id="c-bars" class="bars"></div>
+</div>
+
+<div role="tabpanel" id="p-ret" aria-labelledby="t-ret" class="pane" hidden>
+<p class="src">退货率从 0 到 70% 时，「单品利润」里这件商品的净利润怎么变。阴影是对话给的女装退货率区间（30–55%，内容平台 50–60%），未核验。</p>
+<div id="s-chart" class="chart"></div>
+<p id="s-sum" class="sub" aria-live="polite"></p>
+<div class="tw"><table id="s-tab" class="tick"></table></div>
+</div>
+
+<div role="tabpanel" id="p-sku" aria-labelledby="t-sku" class="pane" hidden>
+<p class="src">贴入你自己的 SKU 表（CSV，第一行是表头），找出「卖得多、不赚钱」的款：按成交额排前三分之一、净利率低于阈值的标红。本站不附带样例数据。</p>
+<label for="k-in">CSV（表头：sku,price,cost,qty,returnRate,ads,commission,logistics）</label>
+<textarea id="k-in" rows="7" spellcheck="false"></textarea>
+<div class="row">
+<label>低利润阈值 %（建议值）<input id="k-th" type="number" step="0.5" value="5"></label>
+<button type="button" class="btn" id="k-run">体检</button>
+<button type="button" class="btn ghost" id="k-tpl">下载空模板</button>
+<button type="button" class="btn ghost" id="k-csv">导出结果</button>
+</div>
+<p class="msg" id="k-msg" role="status"></p>
+<div class="tw"><table id="k-tab" class="tick"></table></div>
+</div>
+
+<div role="tabpanel" id="p-xls" aria-labelledby="t-xls" class="pane" hidden>
+<p class="src">对话提到的附件 xlsx 没有随对话导出，本站拿不到。这份是按对话公式用 exceljs 重新生成的：黄色格是输入，其余 10 格都是 Excel 公式，改输入会自动重算。</p>
+<div class="xls">
+<div><h3>利润模型.xlsx</h3>
+<ul><li>工作表 1「单品利润模型」：12 个输入 + 10 个公式（有效收入、平台费、广告、达人佣金、采购扣除再售回收、退货处理、工时、净利润、净利率、保本退货率）</li>
+<li>工作表 2「平台费率（对话）」：五个平台的对话原话，未核验</li>
+<li>LibreOffice 重算结果：净利润 7.8、保本退货率 33.26%，与本页一致</li></ul>
+<button type="button" class="btn" id="x-dl">下载 Excel 模型</button> <span class="sub" id="x-size"></span></div>
+</div>
+</div>
+
+<div role="tabpanel" id="p-aud" aria-labelledby="t-aud" class="pane" hidden>
+<p class="src">复算对话里的数字。绿色 = 对得上，红色 = 对不上、口径不清或拿不到。</p>
+<ul id="a-out" class="aud"></ul>
+</div>
+</div>
+
+<figure class="fig2"><img data-img="returns" alt="仓库角落的地上摊着一堆灰色快递袋，几袋已拆开，露出叠好的深色和浅灰衣服，每袋上放着一张空白卡片，旁边货架上放着叠好的衣服和一把扫码枪" loading="lazy"><span class="ai">AI 生成</span><figcaption>示意：女装退货。对话称女装退货率 30–55%，未核验</figcaption></figure></section>
+<section id="s06" class="sec"><header class="sh"><span class="sn">06</span><h2>100 倍放大（只分析，不改代码）</h2></header><p>假设从你算几件商品，放大到 1000 个卖家、每人几百个 SKU（推断场景）：</p>
+<div class="tw"><table><thead><tr><th>环节</th><th>现在</th><th>放大后会坏在哪</th><th>需要的改变</th></tr></thead><tbody><tr><td>费率</td><td>对话区间中值，写在 seed.js</td><td>平台改规则，所有人一起算错</td><td>费率表带生效日期和来源链接，定期人工核对</td></tr><tr><td>订单数据</td><td>手工贴 CSV</td><td>几万行、字段五花八门</td><td>按平台导出格式做导入映射；DuckDB 直接查文件</td></tr><tr><td>退货</td><td>一个平均退货率</td><td>不同 SKU、尺码、渠道差很多</td><td>按 SKU × 渠道算真实退货率</td></tr><tr><td>广告</td><td>一个费率</td><td>广告按计划、按天花，和订单对不上</td><td>按日归因到 SKU，接受误差</td></tr><tr><td>结算周期</td><td>不考虑</td><td>利润为正但现金流断</td><td>加上回款周期和账期</td></tr><tr><td>Excel 模型</td><td>单品一张表</td><td>多 SKU 时公式复制出错</td><td>公式模板化生成，对拍测试覆盖</td></tr><tr><td>隐私</td><td>数据在本机</td><td>上传云端后涉及经营数据保密</td><td>默认本地计算，云端只存汇总</td></tr></tbody></table></div>
+<p>结论：先坏的是「费率时效」和「退货率颗粒度」。费率表要像代码一样版本化（推断）。</p></section>
+<section id="s07" class="sec"><header class="sh"><span class="sn">07</span><h2>对照 HMI 主线的 20 项风险</h2></header><div class="tw"><table><thead><tr><th>#</th><th>风险</th><th>表现</th><th>对 HMI 主线的影响</th><th>对策</th></tr></thead><tbody><tr><td>1</td><td>时间被吃掉</td><td>研究各平台费率细则</td><td>挤占作品集时间</td><td>只做计算器，不追全部规则</td></tr><tr><td>2</td><td>主线偏移</td><td>做成电商咨询</td><td>与 HMI 无关</td><td>把它当数据可视化案例</td></tr><tr><td>3</td><td>费率过时</td><td>平台调整服务费</td><td>结果失真</td><td>页面标明建议值和查询日期</td></tr><tr><td>4</td><td>数字当事实</td><td>引用「综合 30–60%」</td><td>被追问对不上</td><td>引用自检里的复算结果</td></tr><tr><td>5</td><td>口径不清</td><td>广告按什么基数</td><td>同一商品算出两个数</td><td>开关 + 默认值说明</td></tr><tr><td>6</td><td>重复扣减</td><td>全额采购 + 二次销售损耗</td><td>利润被低估</td><td>用「可再卖比例」一个参数表达</td></tr><tr><td>7</td><td>退货率平均化</td><td>只填一个平均数</td><td>掩盖高退货尺码</td><td>SKU 体检按款算</td></tr><tr><td>8</td><td>现金流</td><td>利润为正但回款慢</td><td>资金断裂</td><td>100× 分析里列入账期</td></tr><tr><td>9</td><td>仅退款</td><td>钱退了货没回</td><td>损失大于退货</td><td>把它算成可再卖 0%</td></tr><tr><td>10</td><td>达人佣金波动</td><td>10–45% 跨度太大</td><td>预测失准</td><td>按你实际谈的比例填</td></tr><tr><td>11</td><td>附件缺失</td><td>对话的 xlsx 拿不到</td><td>无法比对</td><td>本站重做并说明</td></tr><tr><td>12</td><td>Excel 错位</td><td>公式引用错一行</td><td>整张表算错</td><td>重算对拍（试跑已发现一次）</td></tr><tr><td>13</td><td>专有许可</td><td>hyperformula 改为专有</td><td>误用有法律风险</td><td>选 formulajs / exceljs</td></tr><tr><td>14</td><td>数据泄露</td><td>SKU 成本贴到网上</td><td>经营数据外泄</td><td>只在本机计算，不上传</td></tr><tr><td>15</td><td>过度精确</td><td>小数点后两位</td><td>给人确定的错觉</td><td>敏感度曲线展示区间</td></tr><tr><td>16</td><td>面试表述</td><td>说成「我做过电商」</td><td>被追问细节</td><td>如实说是工具与可视化</td></tr><tr><td>17</td><td>品类外推</td><td>女装退货率套到 3C</td><td>结论错</td><td>品类区间只作参考</td></tr><tr><td>18</td><td>对话来源</td><td>58 个来源未列</td><td>无法复核</td><td>全部标未核验</td></tr><tr><td>19</td><td>工具依赖</td><td>一直加功能</td><td>做不完</td><td>六个标签即止</td></tr><tr><td>20</td><td>情绪</td><td>算出来亏钱</td><td>放弃尝试</td><td>先算保本线再定价</td></tr></tbody></table></div></section>
+<section id="s08" class="sec"><header class="sh"><span class="sn">08</span><h2>思维模型</h2></header><div class="tw"><table><thead><tr><th>#</th><th>模型</th><th>在这里怎么用</th></tr></thead><tbody><tr><td>1</td><td>单位经济</td><td>一件商品的账算清，才谈规模</td></tr><tr><td>2</td><td>边际贡献</td><td>售价减变动成本，固定成本另算</td></tr><tr><td>3</td><td>盈亏平衡</td><td>保本退货率、保本广告费率</td></tr><tr><td>4</td><td>敏感度分析</td><td>哪个变量动一点，利润动最多</td></tr><tr><td>5</td><td>口径一致</td><td>同一指标同一基数，否则无法比较</td></tr><tr><td>6</td><td>双重计算</td><td>同一笔损失不能扣两次</td></tr><tr><td>7</td><td>现金流 vs 利润</td><td>利润为正不等于账上有钱</td></tr><tr><td>8</td><td>帕累托</td><td>少数 SKU 贡献大部分利润或亏损</td></tr><tr><td>9</td><td>幸存者偏差</td><td>爆款案例掩盖大多数亏损店</td></tr><tr><td>10</td><td>锚定</td><td>对话的示例参数会成为你的默认想法</td></tr><tr><td>11</td><td>机会成本</td><td>算账的时间也可以做作品</td></tr><tr><td>12</td><td>二阶效应</td><td>加广告带来流量，也带来更多退货</td></tr><tr><td>13</td><td>期望值</td><td>退货损失 = 退货率 × 单次损失</td></tr><tr><td>14</td><td>安全边际</td><td>真实退货率离保本线要留余量</td></tr><tr><td>15</td><td>可证伪</td><td>公式写清楚，才能被复算推翻</td></tr><tr><td>16</td><td>瀑布图思维</td><td>从售价一步步扣到净利</td></tr><tr><td>17</td><td>平台依赖</td><td>单一渠道费率变化就是全部风险</td></tr><tr><td>18</td><td>模型即沟通</td><td>Excel 公式让别人看得懂你的假设</td></tr><tr><td>19</td><td>最小可行</td><td>一个计算器先跑起来</td></tr><tr><td>20</td><td>第一性原理</td><td>回到「留下的钱 − 花掉的钱」</td></tr></tbody></table></div>
+<h3>额外</h3>
+<ul><li><strong>对拍</strong>：同一个模型用两种实现算（网页 JS 与 Excel 公式），结果不一致就说明有一边错了。</li><li><strong>反向定价</strong>：先定目标净利率和真实退货率，倒推售价上限和广告上限。</li></ul></section>
+<section id="s09" class="sec"><header class="sh"><span class="sn">09</span><h2>5 轮去 AI 味</h2></header><p>每轮先找一个真实问题，再改，再验证。完整记录在 <code>iterations/ROUND_LOG.md</code>。</p>
+<p>每轮：找到一个真实问题 → 改 → 用测试或截图验证。</p>
+<div class=tw><table><tr><td>轮</td><td>发现的问题</td><td>怎么发现的</td><td>改动</td><td>验证</td></tr></table></div>
+<div class=tw><table><tr><td>1</td><td>exceljs 生成的 Excel 公式整体错位一行：「平台费用」引用的 B17 实际是空行，表格算不出 7.8</td><td>用 LibreOffice 无界面重算 xlsx 后读回，找不到「有效收入」那一行（trials/t3b_recalc.sh）</td><td>标题下补一行空行，输入从第 4 行开始，与公式引用对齐</td><td>重算得 有效收入 75、平台费 4.2、净利 7.8、保本退货率 33.26%，与网页一致</td></tr></table></div>
+<div class=tw><table><tr><td>2</td><td>保本广告费率显示 22.79%，手算应为 22.8%（75 − 40 − 4.2 − 8 = 22.8）</td><td>core 测试失败（21/22）</td><td>二分法求解改用未取整的净利，只在显示时保留两位</td><td>core 测试 22/22</td></tr></table></div>
+<div class=tw><table><tr><td>3</td><td>平台选「自定义」时「天猫类目」下拉框仍然显示：CSS 的 display:flex 盖过了 hidden 属性</td><td>看 390px 截图 06-mobile-tool</td><td>全局加 [hidden]{display:none!important}</td><td>UI 测试「自定义平台时不显示天猫类目」通过</td></tr></table></div>
+<div class=tw><table><tr><td>4</td><td>瀑布图左侧标签「退货（没收到的钱）」被裁掉一半；平台对比条形图在宽屏被放大到字号过大；说明列被右对齐成数字样式</td><td>看 1360px 截图 02-one、03-cmp</td><td>标签改为「退货未收款」并调整左边距；图表限制最大宽度；说明列左对齐</td><td>UI 测试「瀑布图标签不被裁切」通过，截图复查</td></tr></table></div>
+<div class=tw><table><tr><td>5</td><td>下拉框选项写成「有效收入（对话口径：退货不收）」，在表单里被截断成「有效收入（对话口径：退」</td><td>同一截图</td><td>选项只留「有效收入 / 成交额」，口径解释挪到下拉框下方一行小字</td><td>UI 测试「手机上下拉框文字不被截断」通过</td></tr></table></div></section>
+<section id="verify" class="sec"><header class="sh"><span class="sn">10</span><h2>验证</h2></header><p>（待上线后填写）</p></section></main>
+<footer>对话 22 · 真实电商利润台 · 代码 MIT · <a href="report.md">report.md</a> · <a href="https://github.com/wulinjun007/chat-22-ecom-true-profit">GitHub</a></footer>
+<script src="assets/img-data.js"></script><script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=(window.IMG||{})[i.dataset.img];if(s)i.src=s;});</script>
+<script src="assets/xlsx-data.js"></script><script src="data/seed.js"></script><script src="lib/core.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+ "exceljs": "4.4.0",
+ "bytes": 8825,
+ "sheets": [
+  "单品利润模型",
+  "平台费率（对话）"
+ ],
+ "formula_cells": 10,
+ "yellow_inputs": 12
+}
