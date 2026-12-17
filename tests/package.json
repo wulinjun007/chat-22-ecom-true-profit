@@ -1,0 +1,8 @@
+{
+  "name": "chat-22-ecom-true-profit-tests",
+  "private": true,
+  "description": "界面测试依赖：axe-core（无障碍检查）。Playwright 用本机已安装的 Chrome（channel: chrome）。",
+  "dependencies": {
+    "axe-core": "^4.10.2"
+  }
+}

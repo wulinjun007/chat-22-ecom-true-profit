@@ -17,3 +17,11 @@
 - 17:28 main 推送首版 3a12c79（51 个文件）
 - 17:28 建 gh-pages 分支（来自 main 3a12c79）
 - 17:31 线上 UI 测试与 HEAD 全部通过，写入 trials/VERIFY.md 并重新渲染
+
+## 改版（2026-12-17 22:50 → 12-18 01:45，上海时间）
+- [x] 分支 redesign-apple-bento；Apple 发布会式黑底 bento 重做 index.html / styles.css，新增 charts.js、page.js、data/repos.js（含 12 个补充候选）
+- [x] 调研：Top 50 设计系统（gh api 星数+许可）、7 套动效令牌源码原文、apssieslides.com 样式表；全球对照 6 个平台美国站官方费率 + 4 个基准（Census / NRF / NYU Stern）全部带来源
+- [x] 12 个补充仓库元数据核验（星数、最新提交、LICENSE 原文）
+- [x] 清理：删除首版生成器（_content.py / _template.html / _tool.html）、报纸风 SVG（media/）、不搭的报纸风头图；assets/img-data.js 只留「退货包裹」
+- [x] 测试：core 22/22、charts 21/21、ui 56/56（axe 0 违规、390px 0 溢出）
+- [ ] 合并/部署：远端 main 与 gh-pages 已被另一个并行会话推送同一仓库的改版（提交 67ca8b8），覆盖前需用户决定

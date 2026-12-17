@@ -1,0 +1,90 @@
+{
+ "pass": 21,
+ "total": 21,
+ "res": [
+  {
+   "name": "waffle 是合法 XML，100 个底槽",
+   "ok": true
+  },
+  {
+   "name": "waffle：各色格数 = 各项金额（退货 25、采购 40、平台 4.2、广告 15、物流 8、净利 7.8）",
+   "ok": true
+  },
+  {
+   "name": "waffle：三格是两种颜色拼的（69、84、92）",
+   "ok": true
+  },
+  {
+   "name": "waffle：最后净利那 0.8 格没被挤掉（第 10 行第 3 格右侧 80%）",
+   "ok": true
+  },
+  {
+   "name": "waffle：没有 undefined / NaN 颜色",
+   "ok": true
+  },
+  {
+   "name": "waterfall 是合法 XML，7 行（售价 + 5 项扣除 + 净利）",
+   "ok": true
+  },
+  {
+   "name": "waterfall：含 售价 与 净利润 文字",
+   "ok": true
+  },
+  {
+   "name": "waterfall：净利为负也能画，净利条是红色",
+   "ok": true
+  },
+  {
+   "name": "platformBars 是合法 XML，5 行，负数条向左",
+   "ok": true
+  },
+  {
+   "name": "platformBars：抖音小店 −15.73 与淘宝 9.05 和 core.compare 一致",
+   "ok": true
+  },
+  {
+   "name": "feeRanges 是合法 XML，没有 undefined 颜色",
+   "ok": true
+  },
+  {
+   "name": "feeRanges：抖音 20.6–80%，并画出对话称 30–60% 的对照框",
+   "ok": true
+  },
+  {
+   "name": "feeRanges：天猫 1.1–5.6%、拼多多 20.6–25.6% 标出缺口；淘宝 15.6–20.6%、京东 1.6–8.6% 与 core.audit 加法一致",
+   "ok": true
+  },
+  {
+   "name": "feeRanges：不再画「达人佣金 0%」这种噪音行",
+   "ok": true
+  },
+  {
+   "name": "feeRanges：320px 宽也能画",
+   "ok": true
+  },
+  {
+   "name": "gauge 是合法 XML，安全边际 8.26，橙色安全边际段有颜色",
+   "ok": true
+  },
+  {
+   "name": "sensitivity 是合法 XML，有折线、保本点、零线上下两块面积",
+   "ok": true
+  },
+  {
+   "name": "sensitivity：小图模式合法",
+   "ok": true
+  },
+  {
+   "name": "400 组随机输入：SVG 全部合法、不抛错",
+   "ok": true
+  },
+  {
+   "name": "200 组净利为正的输入：100 格恰好装满（舍入误差折回金额 < 0.03 元）",
+   "ok": true
+  },
+  {
+   "name": "售价为 0 时不抛错",
+   "ok": true
+  }
+ ]
+}
