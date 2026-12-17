@@ -1,0 +1,19 @@
+[
+ {"group": "图表库", "name": "d3/d3", "stars": 114148, "license": "ISC", "pushed": "2026-12-12", "note": "SVG 数据可视化的底层工具集。本站瀑布图、曲线图的坐标与比例尺思路来自它，但没有引入：整站零依赖"},
+ {"group": "图表库", "name": "apache/echarts", "stars": 67973, "license": "Apache-2.0", "pushed": "2026-12-15", "note": "功能最全的国产图表库，原生支持瀑布图。要做成产品时首选"},
+ {"group": "图表库", "name": "chartjs/Chart.js", "stars": 67868, "license": "MIT", "pushed": "2026-12-12", "note": "Canvas 渲染，体积小。没有内置瀑布图，需要插件"},
+ {"group": "图表库", "name": "frappe/charts", "stars": 15119, "license": "MIT", "pushed": "2026-11-23", "note": "零依赖的 SVG 图表，风格克制，和本站自绘的方向一致"},
+ {"group": "图表库", "name": "observablehq/plot", "stars": 5464, "license": "ISC", "pushed": "2026-12-12", "note": "图层语法的 SVG 图表，适合做分析型图表"},
+ {"group": "图表库", "name": "AAChartModel/AAChartKit", "stars": 4769, "license": "MIT", "pushed": "2026-11-05", "note": "iOS / macOS 原生端封装 ECharts，带瀑布图类型"},
+ {"group": "业务图表规范", "name": "MarcelW1323/clean_business_chart", "stars": 17, "license": "MIT", "pushed": "2025-09-19", "note": "按 IBCS 思路写的 Python 业务图表包，很小"},
+ {"group": "业务图表规范", "name": "NibelungAI/ibcs-react", "stars": 3, "license": "MIT", "pushed": "2026-11-20", "note": "IBCS / ISO 24896 风格的 React 图表组件，刚起步"},
+ {"group": "公式引擎", "name": "walkframe/gridsheet", "stars": 198, "license": "Apache-2.0", "pushed": "2026-12-16", "note": "给前端用的可编程表格引擎，带公式"},
+ {"group": "公式引擎", "name": "xsanisty/calx.js", "stars": 198, "license": "无许可文件", "pushed": "2026-08-05", "note": "无界面的表格计算引擎；没有许可文件，不能直接用"},
+ {"group": "公式引擎", "name": "WebSheets/websheets-engine", "stars": 57, "license": "MIT", "pushed": "2023-03-05", "note": "解析并执行 Excel 风格公式的库，三年没更新"},
+ {"group": "设计 token", "name": "style-dictionary/style-dictionary", "stars": 4946, "license": "Apache-2.0", "pushed": "2026-12-16", "note": "把设计 token 转成各平台样式的构建工具。本站 token 只有 CSS 一处，暂时不需要"},
+ {"group": "利润 / 费用计算器", "name": "bhavman2/fba-calculator", "stars": 15, "license": "MIT", "pushed": "2019-03-26", "note": "亚马逊 FBA 费用计算器，七年没更新"},
+ {"group": "利润 / 费用计算器", "name": "break-even-roas-calculator/break-even-roas-calculator.github.io", "stars": 10, "license": "无许可文件", "pushed": "2026-09-22", "note": "保本 ROAS 计算器：保本 ROAS = 1 ÷ 毛利率，和本站的保本广告费率是同一个思路"},
+ {"group": "利润 / 费用计算器", "name": "jhalzel/Amazon-Seller-Profit-Calculator", "stars": 5, "license": "无许可文件", "pushed": "2023-11-26", "note": "FBA / FBM 利润计算的网页小应用"},
+ {"group": "利润 / 费用计算器", "name": "thosefreak/ecommerce-profit-calculator", "stars": 3, "license": "MIT", "pushed": "2026-11-01", "note": "跨境电商的浏览器端利润计算器"},
+ {"group": "利润 / 费用计算器", "name": "seller-mind/etsy-fee-calculator", "stars": 1, "license": "MIT", "pushed": "2026-08-01", "note": "Etsy 各项费用的计算库（Python / JS）"}
+]

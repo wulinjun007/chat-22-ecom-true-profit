@@ -1,22 +1,56 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>真实电商利润台 · 对话 22：平台费、广告、退货之后一件商品还剩多少</title><meta name="description" content="按对话 22 的公式算单品净利润：五个平台费率预设、利润瀑布图、退货率敏感度、保本退货率和保本广告费率、SKU 体检，附可下载的带公式 Excel 模型。">
-<link rel="stylesheet" href="styles.css"></head><body>
-<div class="mast"><div class="line"><span>对话 22 · 利润版</span><span>来源：用户 Grok 对话，未独立核验</span><span>费率均为建议值</span></div>
-<p class="name">真实电商利润台</p><div class="rule2"></div></div>
-<div class="top"><div class="in"><span class="brand">利润台</span><nav>{{NAV}}</nav></div></div>
-<header class="hero">
-<div>
-<p class="kick">头版 · 单品账本</p>
-<h1>卖 100 元，到手 7.8 元；<br>退货率再升 8 个点就亏</h1>
-<p class="dek">对话给了一个示例却没给结果。按它自己的公式算：售价 100、采购 40、佣金 5%、广告 15%、退货率 25%、物流 8 元，净利润 7.8 元；退货率到 33.26% 归零。</p>
-<dl class="quote"><div><dt>示例净利</dt><dd class="up">▲ 7.80</dd></div><div><dt>保本退货率</dt><dd>33.26%</dd></div><div><dt>每升 10 点</dt><dd class="dn">▼ 9.44</dd></div></dl>
-<div class="cols"><p>这里的数字都是按对话里的公式和参数复算的，对话本身没有给出。广告按成交额计；如果按有效收入计，净利是 11.55 元。</p><p>对话称抖音「综合 30–60%」，但它列的三项加起来是 20.6–80%。这些对不上的地方都放在「对话自检」里。</p></div>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#plan">跳到正文</a>
+<nav class="nav" aria-label="页面导航"><div class="in">
+<a class="brand" href="#top" aria-label="真实电商利润台，回到顶部"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="5.5" rx="2.75" fill="#f5f5f7"/><rect x="4" y="13.25" width="15" height="5.5" rx="2.75" fill="#ff9f0a"/><rect x="4" y="20.5" width="5" height="5.5" rx="2.75" fill="#30d158"/></svg><span>真实电商利润台</span></a>
+<nav aria-label="章节">{{NAV}}</nav>
 <a class="btn" href="#tool">打开利润台</a>
+</div></nav>
+
+<header class="hero dark">
+<p class="eyebrow">对话 22 · 利润版</p>
+<h1>卖 100 元，<br>到手 {{NETS}} 元。</h1>
+<p class="lede">退货率再升 {{GAP}} 个点，这一单就白做。</p>
+<p class="cta"><a class="btn" href="#tool">打开利润台</a><a class="link" href="#plan">这笔账怎么算的<span class="chev" aria-hidden="true">›</span></a></p>
+<div class="canvas">
+<div class="cap"><b>一件 100 元的商品，钱去哪了</b><span>按对话 22 的公式复算 · 广告按成交额计</dd></div>
+<div class="chart" id="hero-wf">{{HERO_WF}}</div>
 </div>
-<figure class="fig"><img data-img="hero" alt="木桌上一叠鲑鱼粉色报纸、一台黑色计算器、几张写满字的小票和一支笔，旁边摞着三个牛皮纸快递盒"><span class="ai">AI 生成</span><figcaption>示意：算账要把报纸上的费率、计算器和快递盒放在一起看</figcaption></figure>
+<dl class="specs">
+<div class="spec"><dt>示例净利润</dt><dd class="up"><span data-count="net" data-dec="2">{{NET}}</span><small>元 / 件</small></dd><dd class="sub">净利率 7.80%，对售价</dd></div>
+<div class="spec"><dt>保本退货率</dt><dd><span data-count="be" data-dec="2">{{BE}}</span><small>%</small></dd><dd class="sub">现在是 25%，离保本还有 {{GAP}} 个点</dd></div>
+<div class="spec"><dt>退货率每升 10 个点</dt><dd class="dn"><span data-count="drop" data-dec="2">{{DROP}}</span><small>元</small></dd><dd class="sub">比净利润 {{NET}} 元还多</dd></div>
+</dl>
+<p class="note">这里的数字都是按对话里的公式和参数复算的，对话本身没有给出。广告按成交额计；如果按有效收入计，净利是 {{NETEFF}} 元。对话称抖音「综合 30–60%」，但它列的三项加起来是 20.6–80%，见「对话自检」。来源：用户 Grok 对话，未独立核验。</p>
 </header>
-<main>{{BODY}}</main>
-<footer>对话 22 · 真实电商利润台 · 代码 MIT · <a href="report.md">report.md</a> · <a href="https://github.com/wulinjun007/chat-22-ecom-true-profit">GitHub</a></footer>
-<script src="assets/img-data.js"></script><script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=(window.IMG||{})[i.dataset.img];if(s)i.src=s;});</script>
-<script src="assets/xlsx-data.js"></script><script src="data/seed.js"></script><script src="lib/core.js"></script><script src="app.js"></script>
-</body></html>
+
+<main id="main">{{BODY}}</main>
+
+<footer class="foot dark"><div class="in">
+<h2>先算保本退货率，再看自己的真实退货率离它多远。</h2>
+<p class="links"><a class="btn" href="#tool">打开利润台</a><a href="report.md">完整报告 report.md</a><a href="https://github.com/wulinjun007/chat-22-ecom-true-profit">GitHub 仓库</a></p>
+<ol>
+<li>对话里的平台费率、品类退货率、58 个来源都没有独立核验；费率默认值与阈值均为建议值。</li>
+<li>对话附件 xlsx 未拿到，页面 Excel 为本站重做，并用 LibreOffice 重算核对。</li>
+<li>「四档年薪」「100 倍放大」及标注「推断」的内容是推断，不是事实。</li>
+<li>设计数值的来源：2026-12-17 读取 apple.com.cn 产品页样式表与 appleslides.com；动效原则参考 Apple Human Interface Guidelines 的 Motion 页；图表思路参考 IBCS 2.0。</li>
+<li>GitHub 仓库的星数、许可、最近提交日期取自 GitHub 接口，查询时间 2026-12-17。</li>
+<li>计算和保存都在你的浏览器里完成，不上传任何数据。代码 MIT。</li>
+</ol>
+<div class="legal"><span>对话 22 · 真实电商利润台 · 共 {{NSEC}} 个章节</span><span>最后构建：{{BUILD}}（上海时间）</dd></div>
+</div></footer>
+
+<script src="assets/xlsx-data.js"></script><script src="data/seed.js"></script><script src="lib/core.js"></script><script src="charts.js"></script><script src="app.js"></script>
+</body>
+</html>

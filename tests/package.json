@@ -1,0 +1,9 @@
+{
+  "name": "tests",
+  "private": true,
+  "description": "界面测试依赖：node tests/ui.mjs <url>",
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "playwright-core": "^1.62.1"
+  }
+}

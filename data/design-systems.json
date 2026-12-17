@@ -1,0 +1,452 @@
+[
+ {
+  "name": "twbs/bootstrap",
+  "stars": 175211,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "响应式栅格与工具类的源头",
+  "borrow": "按断点分档做响应式",
+  "rank": 1
+ },
+ {
+  "name": "shadcn-ui/ui",
+  "stars": 130869,
+  "license": "MIT",
+  "pushed": "2026-12-16",
+  "desc": "复制粘贴式组件，主题靠 CSS 变量分层",
+  "borrow": "浅/深主题用同名变量切换",
+  "rank": 2
+ },
+ {
+  "name": "ant-design/ant-design",
+  "stars": 100628,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "企业级中后台组件库",
+  "borrow": "数据表：表头弱化、数字右对齐",
+  "rank": 3
+ },
+ {
+  "name": "mui/material-ui",
+  "stars": 99500,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "Material Design 的 React 实现",
+  "borrow": "颜色按语义分角色，不直接写色值",
+  "rank": 4
+ },
+ {
+  "name": "tailwindlabs/tailwindcss",
+  "stars": 99215,
+  "license": "MIT",
+  "pushed": "2026-12-09",
+  "desc": "工具类 CSS 框架，appleslides.com 用它搭建",
+  "borrow": "设计数值集中成 token（未直接使用）",
+  "rank": 5
+ },
+ {
+  "name": "DavidHDev/react-bits",
+  "stars": 54434,
+  "license": "见仓库",
+  "pushed": "2026-12-17",
+  "desc": "大量动效组件库",
+  "borrow": "反面参考：动效一多就显 AI 味",
+  "rank": 6
+ },
+ {
+  "name": "ElemeFE/element",
+  "stars": 53941,
+  "license": "MIT",
+  "pushed": "2024-08-20",
+  "desc": "Vue 2 时代的桌面组件库",
+  "borrow": "",
+  "rank": 7
+ },
+ {
+  "name": "ionic-team/ionic-framework",
+  "stars": 52818,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "跨平台混合应用 UI 工具包",
+  "borrow": "iOS 分组列表式的表单",
+  "rank": 8
+ },
+ {
+  "name": "jgthms/bulma",
+  "stars": 50013,
+  "license": "MIT",
+  "pushed": "2026-11-24",
+  "desc": "基于 Flexbox 的纯 CSS 框架",
+  "borrow": "",
+  "rank": 9
+ },
+ {
+  "name": "saadeghi/daisyui",
+  "stars": 43212,
+  "license": "MIT",
+  "pushed": "2026-12-10",
+  "desc": "Tailwind 的语义化类名组件库",
+  "borrow": "",
+  "rank": 10
+ },
+ {
+  "name": "tabler/tabler",
+  "stars": 42268,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "开源后台界面套件",
+  "borrow": "",
+  "rank": 11
+ },
+ {
+  "name": "vuetifyjs/vuetify",
+  "stars": 41058,
+  "license": "见仓库",
+  "pushed": "2026-12-17",
+  "desc": "Vue 的 Material 组件框架",
+  "borrow": "",
+  "rank": 12
+ },
+ {
+  "name": "chakra-ui/chakra-ui",
+  "stars": 40806,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "样式属性化的组件系统",
+  "borrow": "统计卡分「标签 / 数值 / 脚注」三层",
+  "rank": 13
+ },
+ {
+  "name": "mantinedev/mantine",
+  "stars": 32123,
+  "license": "MIT",
+  "pushed": "2026-12-15",
+  "desc": "组件齐全、默认值克制的 React 库",
+  "borrow": "数值里的单位弱化显示",
+  "rank": 14
+ },
+ {
+  "name": "heroui-inc/heroui",
+  "stars": 31449,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-17",
+  "desc": "原 NextUI，Tailwind 基础组件",
+  "borrow": "分段控件的形态",
+  "rank": 15
+ },
+ {
+  "name": "layui/layui",
+  "stars": 30601,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "遵循浏览器原生模式的 UI 库",
+  "borrow": "",
+  "rank": 16
+ },
+ {
+  "name": "tailwindlabs/headlessui",
+  "stars": 28864,
+  "license": "MIT",
+  "pushed": "2026-04-13",
+  "desc": "无样式、可访问的组件",
+  "borrow": "Tab 的键盘交互",
+  "rank": 17
+ },
+ {
+  "name": "element-plus/element-plus",
+  "stars": 27903,
+  "license": "MIT",
+  "pushed": "2026-12-15",
+  "desc": "Element 的 Vue 3 版本",
+  "borrow": "",
+  "rank": 18
+ },
+ {
+  "name": "quasarframework/quasar",
+  "stars": 27198,
+  "license": "MIT",
+  "pushed": "2026-12-12",
+  "desc": "Vue 全平台框架",
+  "borrow": "",
+  "rank": 19
+ },
+ {
+  "name": "lucide-icons/lucide",
+  "stars": 26577,
+  "license": "见仓库",
+  "pushed": "2026-12-17",
+  "desc": "社区维护的线性图标",
+  "borrow": "图标用细描边圆头（本站图标自绘，未引入）",
+  "rank": 20
+ },
+ {
+  "name": "youzan/vant",
+  "stars": 24432,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "移动端 Vue 组件库",
+  "borrow": "移动端可点区域不小于 44px",
+  "rank": 21
+ },
+ {
+  "name": "magicuidesign/magicui",
+  "stars": 24278,
+  "license": "MIT",
+  "pushed": "2026-12-15",
+  "desc": "面向设计工程师的动效组件",
+  "borrow": "反面参考：同 react-bits",
+  "rank": 22
+ },
+ {
+  "name": "tailwindlabs/heroicons",
+  "stars": 23957,
+  "license": "MIT",
+  "pushed": "2026-05-12",
+  "desc": "Tailwind 官方图标集",
+  "borrow": "图标分描边 / 实心两套",
+  "rank": 23
+ },
+ {
+  "name": "tabler/tabler-icons",
+  "stars": 23055,
+  "license": "MIT",
+  "pushed": "2026-12-14",
+  "desc": "七千多个 MIT 图标",
+  "borrow": "",
+  "rank": 24
+ },
+ {
+  "name": "microsoft/fluentui",
+  "stars": 20474,
+  "license": "见仓库",
+  "pushed": "2026-12-17",
+  "desc": "微软 Fluent 设计体系",
+  "borrow": "浮层靠阴影分层，不靠描边",
+  "rank": 25
+ },
+ {
+  "name": "radix-ui/primitives",
+  "stars": 19828,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "无样式可访问组件原语",
+  "borrow": "Tab 的 ARIA 角色与 roving tabindex",
+  "rank": 26
+ },
+ {
+  "name": "tusen-ai/naive-ui",
+  "stars": 18644,
+  "license": "MIT",
+  "pushed": "2026-11-14",
+  "desc": "Vue 3 组件库",
+  "borrow": "",
+  "rank": 27
+ },
+ {
+  "name": "adobe/react-spectrum",
+  "stars": 16144,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-17",
+  "desc": "Adobe 的自适应可访问组件",
+  "borrow": "焦点环清晰可见、全程键盘可达",
+  "rank": 28
+ },
+ {
+  "name": "callstack/react-native-paper",
+  "stars": 14515,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "React Native 的 Material 实现",
+  "borrow": "",
+  "rank": 29
+ },
+ {
+  "name": "primefaces/primevue",
+  "stars": 14448,
+  "license": "MIT",
+  "pushed": "2026-12-03",
+  "desc": "Vue 组件库",
+  "borrow": "表格行悬停提示",
+  "rank": 30
+ },
+ {
+  "name": "tamagui/tamagui",
+  "stars": 14340,
+  "license": "MIT",
+  "pushed": "2026-12-13",
+  "desc": "跨端样式与组件",
+  "borrow": "",
+  "rank": 31
+ },
+ {
+  "name": "primer/css",
+  "stars": 13065,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "GitHub 自家设计体系 Primer 的 CSS 实现",
+  "borrow": "按角色命名变量（前景 / 背景）",
+  "rank": 32
+ },
+ {
+  "name": "segmentio/evergreen",
+  "stars": 12427,
+  "license": "MIT",
+  "pushed": "2026-06-25",
+  "desc": "Segment 的 React 组件",
+  "borrow": "",
+  "rank": 33
+ },
+ {
+  "name": "ant-design/ant-design-mobile",
+  "stars": 12133,
+  "license": "MIT",
+  "pushed": "2026-11-30",
+  "desc": "Ant Design 的移动端组件",
+  "borrow": "",
+  "rank": 34
+ },
+ {
+  "name": "mui/base-ui",
+  "stars": 11666,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "MUI 的无样式组件",
+  "borrow": "样式与行为分离",
+  "rank": 35
+ },
+ {
+  "name": "material-components/material-web",
+  "stars": 11551,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-17",
+  "desc": "Material Web Components",
+  "borrow": "悬停 / 按下用半透明叠层表示",
+  "rank": 36
+ },
+ {
+  "name": "DouyinFE/semi-design",
+  "stars": 10849,
+  "license": "见仓库",
+  "pushed": "2026-11-24",
+  "desc": "抖音前端的设计体系",
+  "borrow": "数字统一等宽",
+  "rank": 37
+ },
+ {
+  "name": "akveo/react-native-ui-kitten",
+  "stars": 10668,
+  "license": "MIT",
+  "pushed": "2026-10-06",
+  "desc": "基于 Eva 的 RN 组件库",
+  "borrow": "",
+  "rank": 38
+ },
+ {
+  "name": "carbon-design-system/carbon",
+  "stars": 9704,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-17",
+  "desc": "IBM 的设计体系",
+  "borrow": "图表文字与网格只用中性色",
+  "rank": 39
+ },
+ {
+  "name": "microsoft/fast",
+  "stars": 9703,
+  "license": "见仓库",
+  "pushed": "2026-12-16",
+  "desc": "微软的自适应界面系统",
+  "borrow": "",
+  "rank": 40
+ },
+ {
+  "name": "themesberg/flowbite",
+  "stars": 9419,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "Tailwind 组件库",
+  "borrow": "",
+  "rank": 41
+ },
+ {
+  "name": "NG-ZORRO/ng-zorro-antd",
+  "stars": 9202,
+  "license": "MIT",
+  "pushed": "2026-12-16",
+  "desc": "Ant Design 的 Angular 实现",
+  "borrow": "",
+  "rank": 42
+ },
+ {
+  "name": "didi/cube-ui",
+  "stars": 9086,
+  "license": "Apache-2.0",
+  "pushed": "2026-01-05",
+  "desc": "滴滴的移动端 Vue 组件",
+  "borrow": "",
+  "rank": 43
+ },
+ {
+  "name": "uber/baseweb",
+  "stars": 9047,
+  "license": "MIT",
+  "pushed": "2026-09-25",
+  "desc": "Uber 的 Base 设计语言",
+  "borrow": "",
+  "rank": 44
+ },
+ {
+  "name": "rsuite/rsuite",
+  "stars": 8700,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "React 组件套件",
+  "borrow": "",
+  "rank": 45
+ },
+ {
+  "name": "grommet/grommet",
+  "stars": 8350,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-16",
+  "desc": "HP 的 React 框架",
+  "borrow": "",
+  "rank": 46
+ },
+ {
+  "name": "phosphor-icons/homepage",
+  "stars": 7958,
+  "license": "MIT",
+  "pushed": "2026-08-26",
+  "desc": "多种粗细的图标家族",
+  "borrow": "图标粗细与字重匹配",
+  "rank": 47
+ },
+ {
+  "name": "uswds/uswds",
+  "stars": 7262,
+  "license": "见仓库",
+  "pushed": "2026-12-15",
+  "desc": "美国政府网站设计体系",
+  "borrow": "无障碍优先：对比度与焦点可见先于好看",
+  "rank": 48
+ },
+ {
+  "name": "nuxt/ui",
+  "stars": 7147,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "Vue 的 UI 库",
+  "borrow": "",
+  "rank": 49
+ },
+ {
+  "name": "unovue/reka-ui",
+  "stars": 7011,
+  "license": "MIT",
+  "pushed": "2026-12-17",
+  "desc": "无样式组件（原 Radix Vue）",
+  "borrow": "",
+  "rank": 50
+ }
+]

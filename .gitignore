@@ -1,0 +1,5 @@
+node_modules/
+trials/.venv/
+__pycache__/
+screenshots/
+.DS_Store
