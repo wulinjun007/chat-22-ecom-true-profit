@@ -200,15 +200,18 @@ node trials/t3_exceljs.mjs &amp;&amp; bash trials/t3b_recalc.sh</code></pre></di
 <section id="verify" class="sec dark" aria-labelledby="h-verify">
 <header class="sec-head rv"><p class="eyebrow"><span class="n">12</span>验证</p><h2 id="h-verify">验证：测试、试跑、线上检查</h2><p class="lede">页面上的数字来自测试结果文件，不是手写的。</p></header>
 <div class="body"><div class="stats" data-stagger><div class="stat rv"><b>22/22</b><span>核心计算测试通过</span><i>node tests/core.test.js</i></div><div class="stat rv"><b>58/58</b><span>界面测试通过</span><i>node tests/ui.mjs（本地）</i></div><div class="stat rv"><b>0</b><span>axe WCAG A/AA：六个标签页全部 0 违规</span><i>通过</i></div><div class="stat rv"><b>0</b><span>390px 宽无横向溢出</span><i>溢出 0px</i></div></div>
-<div class="tw"><table><thead><tr><th>测试</th><th>结果</th></tr></thead><tbody><tr><th>核心计算 <code>node tests/core.test.js</code></th><td class="r">22/22 通过</td></tr><tr><th>界面 <code>node tests/ui.mjs</code>（本地 127.0.0.1）</th><td class="r">58/58 通过</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>测试</th><th>结果</th></tr></thead><tbody><tr><th>核心计算 <code>node tests/core.test.js</code></th><td class="r">22/22 通过</td></tr><tr><th>界面 <code>node tests/ui.mjs</code>（本地 127.0.0.1）</th><td class="r">58/58 通过</td></tr><tr><th>界面 <code>node tests/ui.mjs</code>（线上 GitHub Pages）</th><td class="r">58/58 通过</td></tr></tbody></table></div>
 <p class="fine">界面测试覆盖：首屏瀑布图由模型现画且三个数据卡滚动到位、不再有 AI 生成图、12 个章节与导航锚点、仓库表 20 行与排名条前三高亮、设计体系表 50 行、相关项目表 17 行、全球口径 9 张术语卡、风险表 20 行五类、敏感度条 8 格、验证区读自测试结果文件、对话示例净利 7.80、保本退货率 33.26% / 保本广告费率 22.8%、安全边际 8.26 点、分段进度条加总等于售价、自定义时隐藏天猫类目、瀑布图标签不裁切、输入时瀑布条就地更新不重绘、广告按有效收入 11.55、淘宝 / 天猫（服饰 5%、美妆 4%、广告缺口提示）/ 抖音（基础费 0、达人 27.5、为负）预设、手改切回自定义、载入示例、可再卖 100% → 17.80、刷新保留、平台对比 5 行与对开条方向、补位广告、敏感度曲线与「少 9.44 元」、SKU 体检（缺表头报错、跳过坏行、标出 C、CSV、空模板）、Excel 下载为 xlsx、对话自检 7 条、滑块对齐、标签键盘切换、axe WCAG A/AA 六个标签页逐个 0 违规、减少动效偏好、关闭 JS 时的静态回退、390px 无横向溢出、手机窄档画布、手机导航可横向滚动、手机下拉框不截断、无脚本报错。</p>
 <h3 class="h3gap">Top 3 试跑</h3>
 <div class="tw"><table><thead><tr><th>仓库</th><th>结果</th><th>证据</th></tr></thead><tbody><tr><th>duckdb/duckdb</th><td class="r">实测通过</td><td>trials/t1_result.json：2.0.1，25% 时 7.8 / 11.55；35% 起为负；保本 33.26%；抖音三项 20.6–80%</td></tr><tr><th>formulajs/formulajs</th><td class="r">实测通过</td><td>trials/t2_result.json：4.6.1，三组参数 7.8 / −0.09 / −50.45 与 lib/core.js 一致</td></tr><tr><th>exceljs/exceljs</th><td class="r">实测通过</td><td>trials/t3_result.json + t3b_result.json：4.4.0，2 个工作表、12 输入、10 公式；LibreOffice 重算 净利 7.8、保本退货率 33.26%</td></tr></tbody></table></div>
 <h3 class="h3gap">设计数值来源</h3>
 <div class="tw"><table><thead><tr><th>来源</th><th>取了什么</th></tr></thead><tbody><tr><th>apple.com.cn 产品页样式表（2026-12-18 读取）</th><td class="r">标题字号 80/64/48 与 48/40/32、字重 600、按钮 #0071e3 与 980px 圆角、卡片圆角 28px、导航 44px 与 rgba(22,22,23,.8)、曲线 cubic-bezier(.4,0,.6,1) 与 (.25,.1,.3,1)、交错 40ms、悬停 120ms、断点 734/1068px</td></tr><tr><th>appleslides.com 样式表（同日读取）</th><td class="r">Bento 网格 1/2/3 列、间距 12–16px、圆角 16–24px、近黑底 #0a0a0a、系统字体栈</td></tr><tr><th>Apple Human Interface Guidelines · Motion（Markdown 版）</th><td class="r">动效要有目的、可关闭、不承载唯一信息、高频操作不加、动画要短而准</td></tr><tr><th>GitHub 接口（2026-12-17 查询）</th><td class="r">data/design-systems.json 50 行、data/related-projects.json 17 行的星数、许可、最近提交</td></tr><tr><th>IBCS 官网（2026-12-17 读取）</th><td class="r">IBCS Standards 2.0 与 ISO 24896 对齐，2026-06-11 发布</td></tr></tbody></table></div>
+<h3 class="h3gap">线上 HEAD 检查</h3>
+<div class="tw"><table><thead><tr><th>路径</th><th>状态</th></tr></thead><tbody><tr><th>/</th><td class="r">200，95133 字节</td></tr><tr><th>report.md</th><td class="r">200</td></tr><tr><th>styles.css</th><td class="r">200</td></tr><tr><th>app.js</th><td class="r">200</td></tr><tr><th>charts.js</th><td class="r">200</td></tr><tr><th>lib/core.js</th><td class="r">200</td></tr><tr><th>data/seed.js</th><td class="r">200</td></tr><tr><th>data/design-systems.json</th><td class="r">200</td></tr><tr><th>data/related-projects.json</th><td class="r">200</td></tr><tr><th>assets/xlsx-data.js</th><td class="r">200</td></tr><tr><th>media/branches.svg</th><td class="r">200</td></tr><tr><th>media/repos/01.svg、20.svg</th><td class="r">200</td></tr><tr><th>favicon.svg</th><td class="r">200</td></tr><tr><th>.nojekyll</th><td class="r">200</td></tr></tbody></table></div>
 <h3 class="h3gap">部署说明</h3>
 <p class="fine">- GitHub Pages 只从 gh-pages 分支托管，没有使用 Actions；根目录有 .nojekyll。</p>
 <p class="fine">- 本次改版：纯静态、零依赖；<code>node build.mjs</code> 生成 index.html、report.md 与 media 下的 SVG。</p>
+<p class="fine">- 首次部署提交 3a12c79；本次改版提交 67ca8b8（main 与 gh-pages 同一提交，gh-pages 从旧提交强制更新）。本页是第二次推送，加入了线上验证结果。</p>
 <p class="fine">- 对话里的平台费率、品类退货率、58 个来源都没有独立核验；费率默认值与阈值均为建议值。对话附件 xlsx 未拿到，页面 Excel 为本站重做。</p></div></section></main>
 
 <footer class="foot dark"><div class="in">
@@ -222,7 +225,7 @@ node trials/t3_exceljs.mjs &amp;&amp; bash trials/t3b_recalc.sh</code></pre></di
 <li>GitHub 仓库的星数、许可、最近提交日期取自 GitHub 接口，查询时间 2026-12-17。</li>
 <li>计算和保存都在你的浏览器里完成，不上传任何数据。代码 MIT。</li>
 </ol>
-<div class="legal"><span>对话 22 · 真实电商利润台 · 共 12 个章节</span><span>最后构建：2026-12-18 01:36（上海时间）</dd></div>
+<div class="legal"><span>对话 22 · 真实电商利润台 · 共 12 个章节</span><span>最后构建：2026-12-18 01:38（上海时间）</dd></div>
 </div></footer>
 
 <script src="assets/xlsx-data.js"></script><script src="data/seed.js"></script><script src="lib/core.js"></script><script src="charts.js"></script><script src="app.js"></script>
