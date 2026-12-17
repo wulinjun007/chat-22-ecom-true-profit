@@ -14,3 +14,6 @@
 ## 断点续做
 - 17:05 现状检查：本地文件齐全；线上 HEAD 404；无遗留锁
 - 17:28 建 chat-22-ecom-true-profit 成功
+- 17:28 main 推送首版 3a12c79（51 个文件）
+- 17:28 建 gh-pages 分支（来自 main 3a12c79）
+- 17:31 线上 UI 测试与 HEAD 全部通过，写入 trials/VERIFY.md 并重新渲染

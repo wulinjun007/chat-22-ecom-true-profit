@@ -155,7 +155,36 @@ node trials/t3_exceljs.mjs &amp;&amp; bash trials/t3b_recalc.sh</code></pre>
 <div class=tw><table><tr><td>3</td><td>平台选「自定义」时「天猫类目」下拉框仍然显示：CSS 的 display:flex 盖过了 hidden 属性</td><td>看 390px 截图 06-mobile-tool</td><td>全局加 [hidden]{display:none!important}</td><td>UI 测试「自定义平台时不显示天猫类目」通过</td></tr></table></div>
 <div class=tw><table><tr><td>4</td><td>瀑布图左侧标签「退货（没收到的钱）」被裁掉一半；平台对比条形图在宽屏被放大到字号过大；说明列被右对齐成数字样式</td><td>看 1360px 截图 02-one、03-cmp</td><td>标签改为「退货未收款」并调整左边距；图表限制最大宽度；说明列左对齐</td><td>UI 测试「瀑布图标签不被裁切」通过，截图复查</td></tr></table></div>
 <div class=tw><table><tr><td>5</td><td>下拉框选项写成「有效收入（对话口径：退货不收）」，在表单里被截断成「有效收入（对话口径：退」</td><td>同一截图</td><td>选项只留「有效收入 / 成交额」，口径解释挪到下拉框下方一行小字</td><td>UI 测试「手机上下拉框文字不被截断」通过</td></tr></table></div></section>
-<section id="verify" class="sec"><header class="sh"><span class="sn">10</span><h2>验证</h2></header><p>（待上线后填写）</p></section></main>
+<section id="verify" class="sec"><header class="sh"><span class="sn">10</span><h2>验证</h2></header><p>验证时间：2026-12-17 17:31（上海时间）</p>
+<h3>自动化测试</h3>
+<div class=tw><table><tr><td>测试</td><td>结果</td></tr></table></div>
+<div class=tw><table><tr><td>核心计算 <code>node tests/core.test.js</code></td><td>22/22 通过</td></tr></table></div>
+<div class=tw><table><tr><td>界面 <code>node tests/ui.mjs</code>（本地 127.0.0.1）</td><td>37/37 通过</td></tr></table></div>
+<div class=tw><table><tr><td>界面 <code>node tests/ui.mjs</code>（线上 GitHub Pages）</td><td>37/37 通过</td></tr></table></div>
+<p>界面测试覆盖：两张 AI 图加载、10 个章节、仓库表 20 行、对话示例净利 7.80、保本退货率 33.26% / 保本广告费率 22.8%、自定义时隐藏天猫类目、瀑布图标签不裁切、广告按有效收入 11.55、淘宝 / 天猫（服饰 5%、美妆 4%、广告缺口提示）/ 抖音（基础费 0、达人 27.5、为负）预设、手改切回自定义、载入示例、可再卖 100% → 17.80、刷新保留、平台对比 5 行与补位广告、敏感度曲线与「少 9.44 元」、SKU 体检（缺表头报错、跳过坏行、标出 C、CSV、空模板）、Excel 下载为 xlsx、对话自检 7 条、标签键盘切换、axe WCAG A/AA 0 违规、390px 无横向溢出、手机下拉框不截断、无脚本报错。</p>
+<h3>Top 3 试跑</h3>
+<div class=tw><table><tr><td>仓库</td><td>结果</td><td>证据</td></tr></table></div>
+<div class=tw><table><tr><td>duckdb/duckdb</td><td>实测通过</td><td>trials/t1_result.json：2.0.1，25% 时 7.8 / 11.55；35% 起为负；保本 33.26%；抖音三项 20.6–80%</td></tr></table></div>
+<div class=tw><table><tr><td>formulajs/formulajs</td><td>实测通过</td><td>trials/t2_result.json：4.6.1，三组参数 7.8 / −0.09 / −50.45 与 lib/core.js 一致</td></tr></table></div>
+<div class=tw><table><tr><td>exceljs/exceljs</td><td>实测通过</td><td>trials/t3_result.json + t3b_result.json：4.4.0，2 个工作表、12 输入、10 公式；LibreOffice 重算 净利 7.8、保本退货率 33.26%</td></tr></table></div>
+<h3>线上 HEAD 检查</h3>
+<div class=tw><table><tr><td>路径</td><td>状态</td></tr></table></div>
+<div class=tw><table><tr><td>/</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>report.md</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>app.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>lib/core.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>data/seed.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>assets/img-data.js</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>media/branches.svg</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>media/repos/01.svg</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>.nojekyll</td><td>200</td></tr></table></div>
+<div class=tw><table><tr><td>assets/xlsx-data.js</td><td>200</td></tr></table></div>
+<h3>部署说明</h3>
+<ul>
+<li>GitHub Pages 只从 gh-pages 分支托管，没有使用 Actions；根目录有 .nojekyll。</li>
+<li>首次部署提交：3a12c79（main 与 gh-pages 同一提交）。本页是第二次推送，加入了本验证结果。</li>
+<li>对话里的平台费率、品类退货率、58 个来源都没有独立核验；费率默认值与阈值均为建议值。对话附件 xlsx 未拿到，页面 Excel 为本站重做。</li>
+</ul></section></main>
 <footer>对话 22 · 真实电商利润台 · 代码 MIT · <a href="report.md">report.md</a> · <a href="https://github.com/wulinjun007/chat-22-ecom-true-profit">GitHub</a></footer>
 <script src="assets/img-data.js"></script><script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=(window.IMG||{})[i.dataset.img];if(s)i.src=s;});</script>
 <script src="assets/xlsx-data.js"></script><script src="data/seed.js"></script><script src="lib/core.js"></script><script src="app.js"></script>
