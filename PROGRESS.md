@@ -24,4 +24,5 @@
 - [x] 12 个补充仓库元数据核验（星数、最新提交、LICENSE 原文）
 - [x] 清理：删除首版生成器（_content.py / _template.html / _tool.html）、报纸风 SVG（media/）、不搭的报纸风头图；assets/img-data.js 只留「退货包裹」
 - [x] 测试：core 22/22、charts 21/21、ui 56/56（axe 0 违规、390px 0 溢出）
-- [ ] 合并/部署：远端 main 与 gh-pages 已被另一个并行会话推送同一仓库的改版（提交 67ca8b8），覆盖前需用户决定
+- [x] 部署：用户选择「并存预览」——分支 redesign-apple-bento 已推送（98769d9）；gh-pages 追加 bento/ 目录（c924a51，快进，不动首页 4312f9e）；线上 /bento/ UI 测试 56/56、HEAD 全 200
+- [ ] 是否用本版替换主站：等用户对比两版后决定

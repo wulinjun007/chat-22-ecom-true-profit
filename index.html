@@ -477,12 +477,13 @@ node trials/t3_exceljs.mjs &amp;&amp; bash trials/t3b_recalc.sh</code></pre></di
 <header class="sec-h">
 <p class="eyebrow"><b>12</b> · 验证</p>
 <h2 id="h-verify">改版之后，哪些东西被验证过。</h2>
-<p class="lede">验证时间：2026-12-18 01:45（上海时间）。本地起服务在 127.0.0.1 上跑全部测试；线上 GitHub Pages 的结果在部署后补记在本节。</p>
+<p class="lede">验证时间：2026-12-18 01:52（上海时间）。本地在 127.0.0.1 跑全部测试；线上预览 <a href="https://wulinjun007.github.io/chat-22-ecom-true-profit/bento/">/chat-22-ecom-true-profit/bento/</a> 部署后重跑界面测试，56/56 通过。本版与另一并行改版并存，未替换首页。</p>
 </header>
 <div class="stats">
 <div class="tile stat rv"><p class="tile-k">核心计算 <code>tests/core.test.js</code></p><p class="big">22/22</p></div>
 <div class="tile stat rv"><p class="tile-k">图表 <code>tests/charts.test.js</code></p><p class="big">21/21</p></div>
 <div class="tile stat rv"><p class="tile-k">界面 <code>tests/ui.mjs</code>（本地 127.0.0.1）</p><p class="big">56/56</p></div>
+<div class="tile stat rv"><p class="tile-k">界面 <code>tests/ui.mjs</code>（线上 /bento/）</p><p class="big">56/56</p></div>
 <div class="tile stat rv"><p class="tile-k">axe WCAG A/AA 违规</p><p class="big">0</p></div>
 </div>
 <div class="bento" style="margin-top:var(--gap)">
@@ -493,10 +494,10 @@ node trials/t3_exceljs.mjs &amp;&amp; bash trials/t3b_recalc.sh</code></pre></di
 <li><span>formulajs</span><div>实测通过 · t2_result.json：4.6.1，三组参数 7.8 / −0.09 / −50.45 与 lib/core.js 一致</div></li>
 <li><span>exceljs</span><div>实测通过 · t3_result.json + t3b_result.json：4.4.0，2 个工作表、12 输入、10 公式；LibreOffice 重算 净利 7.8、保本退货率 33.26%</div></li></ul></div>
 <div class="tile t-6 rv"><h3 class="tile-k">线上 HEAD 检查</h3><ul class="vlist">
-<li><code>/</code><b>待部署</b></li><li><code>styles.css</code><b>待部署</b></li><li><code>app.js</code> · <code>page.js</code> · <code>charts.js</code><b>待部署</b></li>
-<li><code>lib/core.js</code> · <code>data/seed.js</code><b>待部署</b></li><li><code>data/repos.js</code> · <code>data/global.js</code> · <code>data/design.js</code><b>待部署</b></li>
-<li><code>assets/img-data.js</code> · <code>assets/xlsx-data.js</code> · <code>.nojekyll</code><b>待部署</b></li></ul></div>
-<div class="tile t-6 rv"><h3 class="tile-k">部署说明</h3><p>GitHub Pages 只从 <code>gh-pages</code> 分支托管，没有使用 Actions；根目录有 <code>.nojekyll</code>。</p><p>对话里的平台费率、品类退货率、58 个来源都没有独立核验；费率默认值与阈值均为建议值。对话附件 xlsx 未拿到，页面 Excel 为本站重做。</p><p>全球对照一节的费率与基准是 2026-12-18 抓取的官方页面原文，和对话口径分开标注。</p></div>
+<li><code>bento/</code><b>200</b></li><li><code>bento/styles.css</code><b>200</b></li><li><code>bento/app.js</code> · <code>page.js</code> · <code>charts.js</code><b>200</b></li>
+<li><code>bento/lib/core.js</code> · <code>data/seed.js</code><b>200</b></li><li><code>bento/data/repos.js</code> · <code>global.js</code> · <code>design.js</code><b>200</b></li>
+<li><code>bento/assets/img-data.js</code> · <code>xlsx-data.js</code> · <code>/</code><b>200</b></li></ul></div>
+<div class="tile t-6 rv"><h3 class="tile-k">部署说明</h3><p>GitHub Pages 只从 <code>gh-pages</code> 分支托管，没有使用 Actions；根目录有 <code>.nojekyll</code>。</p><p>对话里的平台费率、品类退货率、58 个来源都没有独立核验；费率默认值与阈值均为建议值。对话附件 xlsx 未拿到，页面 Excel 为本站重做。</p><p>全球对照一节的费率与基准是 2026-12-18 抓取的官方页面原文，和对话口径分开标注。</p><p>本版部署在 <code>gh-pages</code> 的 <code>bento/</code> 子目录（提交 c924a51 起），首页仍为并行会话的改版（4312f9e）；切主站需另行决定。</p></div>
 </div>
 </section>
 
