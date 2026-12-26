@@ -25,4 +25,4 @@
 - [x] 清理：删除首版生成器（_content.py / _template.html / _tool.html）、报纸风 SVG（media/）、不搭的报纸风头图；assets/img-data.js 只留「退货包裹」
 - [x] 测试：core 22/22、charts 21/21、ui 56/56（axe 0 违规、390px 0 溢出）
 - [x] 部署：用户选择「并存预览」——分支 redesign-apple-bento 已推送（98769d9）；gh-pages 追加 bento/ 目录（c924a51，快进，不动首页 4312f9e）；线上 /bento/ UI 测试 56/56、HEAD 全 200
-- [ ] 是否用本版替换主站：等用户对比两版后决定
+- [x] 2026-12-26 用户决定：本版替换主站——main 与 gh-pages 根目录同步（取代 4312f9e，历史保留）；旧 /bento/ 改为跳转；同步更新个人网站合集 wulinjun007/wulinjun007（截图 + 描述 + sync-gallery）
