@@ -1,7 +1,6 @@
 (function () {
   var S = window.SEED, E = window.EP, C = window.EPC;
   function $(s) { return document.querySelector(s); }
-  function $all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var LS = "ep22-";
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(LS + k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -9,16 +8,17 @@
   function download(name, blob) { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); }
   function csv(rows) { return "\ufeff" + rows.map(function (r) { return r.map(function (c) { c = String(c == null ? "" : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(","); }).join("\n"); }
   function f2(n) { return (Math.round(n * 100) / 100).toFixed(2); }
-  function sgn(n) { return '<span class="' + (n < 0 ? "dn" : "up") + '">' + (n < 0 ? "▼" : "▲") + " " + f2(Math.abs(n)).replace(/^-/, "−") + "</span>"; } // 负号用真正的减号「−」
-  var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.documentElement.classList.add("js");
+  function money(n) { return (n < 0 ? "−" : "") + Math.abs(n).toFixed(2); } // 负号用 U+2212，和图表一致
+  function sgn(n) { return '<span class="' + (n < 0 ? "dn" : "up") + '"><i>' + (n < 0 ? "▼" : "▲") + "</i>" + money(n) + "</span>"; }
+  function W(el) { return Math.max(280, Math.floor(el.clientWidth)); } // 图表宽度跟容器走，字号不随缩放变小
 
-  // 标签页：分段控件，滑块跟着选中项移动；键盘左右键 / Home / End 切换
-  var tabs = $all("#pt [role=tab]"), thumb = $(".tabs .thumb");
-  function moveThumb() { var t = tabs.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0]; if (!t || !thumb) return; thumb.style.width = t.offsetWidth + "px"; thumb.style.transform = "translateX(" + t.offsetLeft + "px)"; }
-  function sel(t, focus) {
+  // 标签页：iOS 分段控件，滑块跟着选中的标签走
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("#pt [role=tab]")), thumb = $("#pt .tab-thumb");
+  function move(t) { if (!t) return; thumb.style.width = t.offsetWidth + "px"; thumb.style.transform = "translateX(" + t.offsetLeft + "px)"; }
+  function sel(t, focus, anim) {
     tabs.forEach(function (b) { var on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
-    if (focus) t.focus(); save("tab", t.id); moveThumb(); refresh();
+    if (focus) t.focus();
+    save("tab", t.id); move(t); refresh(anim);
   }
   tabs.forEach(function (b, i) {
     b.addEventListener("click", function () { sel(b); });
@@ -27,17 +27,13 @@
       if (j >= 0) { e.preventDefault(); sel(tabs[j], true); }
     });
   });
-  window.addEventListener("resize", moveThumb);
-  // 窗口宽度跨过档位时按新宽度重画图表；首屏图已入场过就标成 live，重画时不重播入场动画
-  var rt;
-  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (hw) { hw.classList.add("live"); C.waterfall(hw, ex, EX.price); } refresh(); }, 160); });
 
   // ---------- 单品利润 ----------
   var EX = S.example;
   var DEF = { price: EX.price, cost: EX.cost, logistics: EX.logistics, returnRate: EX.returnRate, platform: "custom", tmallCat: "服饰", commission: EX.commission, payFee: S.payFee, feeBase: "effective", ads: EX.ads, adsBase: "gmv", kol: 0, resale: 0, returnCost: 0, laborMin: 0, hourly: 0 };
   var NUM = ["price", "cost", "logistics", "returnRate", "commission", "payFee", "ads", "kol", "resale", "returnCost", "laborMin", "hourly"];
   var st = Object.assign({}, DEF, load("form", {}));
-  var form = $("#pf"), drawn = { one: false, cmp: false };
+  var form = $("#pf");
   function fill() { Object.keys(st).forEach(function (k) { if (form.elements[k]) form.elements[k].value = st[k]; }); form.querySelector(".tcat").hidden = st.platform !== "tmall"; note(); }
   function readForm() { Object.keys(DEF).forEach(function (k) { var el = form.elements[k]; if (!el) return; st[k] = NUM.indexOf(k) >= 0 ? Math.max(0, +el.value || 0) : el.value; }); save("form", st); }
   function note() {
@@ -56,25 +52,15 @@
     save("form", st); note();
   }
   function base() { var b = Object.assign({}, st); delete b.platform; delete b.tmallCat; return b; }
-  function tile(cls, label, val, sub) { return '<div class="be ' + cls + '"><small>' + label + "</small><b>" + val + "</b>" + (sub ? '<span class="sub2">' + sub + "</span>" : "") + "</div>"; }
-  function beText(ber, bea, r) {
-    var a = ber == null ? (r.net >= 0 ? "退货率到 100% 也不亏" : "退货率为 0 也亏") : ber + "%", b = bea == null ? (r.net >= 0 ? "广告到 100% 也不亏" : "不投广告也亏") : bea + "%";
-    return [a, b];
-  }
-  function marginTile(ber, cur) { // 安全边际：当前退货率离保本线还有多远
-    if (ber == null) return ["", "", ""];
-    var gap = E.r2(ber - cur);
-    return gap >= 0 ? ["safe", "离保本还有 " + gap + " 个点"] : ["risk", "已越过保本线 " + f2(-gap) + " 个点"];
-  }
-  function renderOne() {
-    var b = base(), r = E.profit(b), big = $("#r-net");
-    big.className = "big " + (r.net < 0 ? "dn" : "up"); big.innerHTML = sgn(r.net) + ' <small>元</small>';
+  function renderOne(anim) {
+    var b = base(), r = E.profit(b);
+    $("#r-net").innerHTML = sgn(r.net) + ' <small>元</small>';
     $("#r-margin").textContent = "净利率 " + f2(r.margin) + "%（对售价）· 有效收入 " + f2(r.eff) + " 元";
-    C.moneyBar($("#r-money"), $("#r-legend"), r, b.price);
-    var ber = E.breakEvenReturn(b), bea = E.breakEvenAds(b), t = beText(ber, bea, r), m = marginTile(ber, b.returnRate);
-    $("#r-be").innerHTML = tile(m[0], "保本退货率", t[0], m[1]) + tile("", "保本广告费率", t[1]);
-    if (drawn.one) C.waterfallUpdate($("#r-wf"), r, b.price); else { C.waterfall($("#r-wf"), r, b.price); drawn.one = true; }
-    $("#r-tab").innerHTML = "<tbody>" + [["有效收入", r.eff], ["采购成本", -r.cogs], ["平台费", -r.platform], ["广告", -r.ads], ["达人佣金", -r.kol], ["退货处理", -r.retLoss], ["物流包装", -r.logistics], ["工时", -r.labor], ["净利润", r.net]].map(function (x) { return "<tr><th>" + x[0] + '</th><td class="' + (x[0] === "净利润" ? (x[1] < 0 ? "dn" : "up") : "") + '">' + f2(x[1]) + "</td></tr>"; }).join("") + "</tbody>";
+    $("#r-waffle").innerHTML = C.waffle(r, b.price, anim);
+    $("#r-wf").innerHTML = C.waterfall(r, b.price, W($("#r-wf")), anim);
+    $("#r-tab").innerHTML = "<tbody>" + [["有效收入", r.eff], ["采购成本", -r.cogs], ["平台费", -r.platform], ["广告", -r.ads], ["达人佣金", -r.kol], ["退货处理", -r.retLoss], ["物流包装", -r.logistics], ["工时", -r.labor], ["净利润", r.net]].map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + money(x[1]) + "</td></tr>"; }).join("") + "</tbody>";
+    var ber = E.breakEvenReturn(b), bea = E.breakEvenAds(b);
+    $("#r-be").innerHTML = "保本退货率：<b>" + (ber == null ? (r.net >= 0 ? "退货率到 100% 也不亏" : "退货率为 0 也亏") : ber + "%") + "</b>　保本广告费率：<b>" + (bea == null ? (r.net >= 0 ? "广告到 100% 也不亏" : "不投广告也亏") : bea + "%") + "</b>";
   }
   form.addEventListener("input", function (e) {
     readForm();
@@ -86,24 +72,21 @@
   $("#pf-reset").addEventListener("click", function () { NUM.forEach(function (k) { st[k] = 0; }); st.platform = "custom"; fill(); save("form", st); refresh(); });
 
   // ---------- 平台对比 ----------
-  function renderCmp() {
+  function renderCmp(anim) {
     var b = base(), fb = Math.max(0, +$("#c-fb").value || 0), rows = E.compare(S, b, { fallbackAds: fb, tmallCat: $("#c-tcat").value });
-    if (drawn.cmp) C.hBarsUpdate($("#c-bars"), rows); else { C.hBars($("#c-bars"), rows); drawn.cmp = true; }
     $("#c-tab").innerHTML = "<thead><tr><th>平台</th><th>佣金%</th><th>广告%</th><th>达人%</th><th>净利 / 件</th><th>净利率</th><th>说明</th></tr></thead><tbody>" + rows.map(function (r) {
       return '<tr data-k="' + r.key + '"><th>' + esc(r.name) + "</th><td>" + r.commission + "</td><td>" + r.ads + (r.gaps.indexOf("广告") >= 0 ? "*" : "") + "</td><td>" + r.kol + "</td><td>" + sgn(r.net) + "</td><td>" + f2(r.margin) + "%</td><td>" + (r.gaps.length ? "对话没给" + r.gaps.join("、") + (r.gaps.indexOf("广告") >= 0 ? "，广告用补位值 " + fb + "%" : "，佣金按 0") : "对话区间中值") + (r.key === "douyin" ? "；0.6–5% 已含基础费" : "") + "</td></tr>";
     }).join("") + "</tbody>";
+    $("#c-bars").innerHTML = C.platformBars(rows, W($("#c-bars")), anim);
   }
   $("#c-fb").addEventListener("input", renderCmp); $("#c-tcat").addEventListener("change", renderCmp);
 
   // ---------- 退货敏感度 ----------
-  function renderRet() {
-    var b = base(), pts = E.sensitivity(b, 0, 70, 1), be = E.breakEvenReturn(b), now = E.profit(b).net, m = marginTile(be, b.returnRate);
-    C.line($("#s-chart"), pts, { to: 70, be: be, cur: b.returnRate, net: now, bands: [[30, 55, 0], [50, 60, 1]] });
-    $("#s-chart").querySelectorAll("text.bandlab").forEach(function (t, i) { t.textContent = i ? "内容平台 50–60%" : "女装 30–55%"; });
-    $("#s-be").innerHTML = tile("", "当前退货率 " + b.returnRate + "%", f2(now) + " 元") + tile("", "保本退货率", be == null ? "不亏" : be + "%") + tile(m[0], "安全边际", m[1]);
-    var p10 = E.profit(Object.assign({}, b, { returnRate: b.returnRate + 10 })).net;
-    $("#s-sum").innerHTML = "再升 10 个点净利 " + f2(p10) + " 元（<b class=\"" + (p10 < now ? "dn" : "up") + "\">少 " + f2(now - p10) + " 元</b>）。" + (be == null ? "" : "保本退货率 " + be + "%。");
-    $("#s-tab").innerHTML = "<thead><tr><th>退货率</th>" + pts.filter(function (p) { return p.r % 10 === 0; }).map(function (p) { return "<th>" + p.r + "%</th>"; }).join("") + "</tr></thead><tbody><tr><th>净利 / 件</th>" + pts.filter(function (p) { return p.r % 10 === 0; }).map(function (p) { return "<td>" + sgn(p.net) + "</td>"; }).join("") + "</tbody>";
+  function renderRet(anim) {
+    var b = base(), now = E.profit(b).net, be = E.breakEvenReturn(b), p10 = E.profit(Object.assign({}, b, { returnRate: b.returnRate + 10 })).net;
+    $("#s-chart").innerHTML = C.sensitivity(b, W($("#s-chart")), anim);
+    $("#s-sum").innerHTML = "当前退货率 " + b.returnRate + "%：净利 " + f2(now) + " 元；再升 10 个点：" + f2(p10) + " 元（少 " + money(now - p10) + " 元）。" + (be == null ? "" : "保本退货率 " + be + "%。");
+    $("#s-tab").innerHTML = "<thead><tr><th>退货率</th>" + E.sensitivity(b, 0, 70, 10).map(function (p) { return "<th>" + p.r + "%</th>"; }).join("") + "</tr></thead><tbody><tr><th>净利 / 件</th>" + E.sensitivity(b, 0, 70, 10).map(function (p) { return "<td>" + sgn(p.net) + "</td>"; }).join("") + "</tr></tbody>";
   }
 
   // ---------- SKU 体检 ----------
@@ -142,40 +125,19 @@
   });
 
   // ---------- 自检 ----------
-  var ICON = { ok: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff"/></svg>', bad: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>' };
-  $("#a-out").innerHTML = E.audit(S).map(function (x, i) { return '<li data-id="' + x.id + '" class="' + (x.ok ? "ok" : "bad") + '" style="--i:' + i + '"><span class="vh">' + (x.ok ? "对得上：" : "对不上：") + "</span>" + ICON[x.ok ? "ok" : "bad"] + "<span>" + esc(x.text) + "</span></li>"; }).join("");
+  $("#a-out").innerHTML = E.audit(S).map(function (x) { return '<li data-id="' + x.id + '" class="' + (x.ok ? "ok" : "bad") + '"><b class="' + (x.ok ? "ok" : "bad") + '">' + (x.ok ? "对得上" : "对不上") + "</b>" + esc(x.text) + "</li>"; }).join("");
 
-  function refresh() {
-    renderOne();
-    if (!$("#p-cmp").hidden) renderCmp();
-    if (!$("#p-ret").hidden) renderRet();
+  function refresh(anim) {
+    renderOne(anim);
+    if (!$("#p-cmp").hidden) renderCmp(anim);
+    if (!$("#p-ret").hidden) renderRet(anim);
   }
-
-  // ---------- 首屏：用同一个模型画示例的瀑布图，数字滚动到位 ----------
-  var ex = E.profit({ price: EX.price, cost: EX.cost, commission: EX.commission, payFee: S.payFee, ads: EX.ads, adsBase: "gmv", returnRate: EX.returnRate, logistics: EX.logistics });
-  var hw = $("#hero-wf"); if (hw) C.waterfall(hw, ex, EX.price);
-  var exBe = E.breakEvenReturn({ price: EX.price, cost: EX.cost, commission: EX.commission, payFee: S.payFee, ads: EX.ads, adsBase: "gmv", returnRate: EX.returnRate, logistics: EX.logistics });
-  var vals = { net: ex.net, be: exBe, gap: E.r2(exBe - EX.returnRate), drop: E.r2(ex.net - E.profit(Object.assign({}, { price: EX.price, cost: EX.cost, commission: EX.commission, payFee: S.payFee, ads: EX.ads, adsBase: "gmv", returnRate: EX.returnRate + 10, logistics: EX.logistics })).net) };
-  $all("[data-count]").forEach(function (el) { var to = vals[el.getAttribute("data-count")]; if (to != null) el.setAttribute("data-to", to); });
-
-  // ---------- 滚动揭示 / 图表入场 / 导航高亮 ----------
-  $all("[data-stagger]").forEach(function (box) { $all(".rv", box).forEach(function (el, i) { el.style.setProperty("--d", Math.min(i, 8)); }); });
-  function whenIn(els, fn) { if (!("IntersectionObserver" in window)) { els.forEach(fn); return; } var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { fn(e.target); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.15 }); els.forEach(function (el) { io.observe(el); }); }
-  whenIn($all(".rv"), function (el) { el.classList.add("in"); });
-  whenIn($all(".chart"), function (el) { el.classList.add("in"); setTimeout(function () { el.classList.add("live"); }, 1600); }); // 入场播完一次后进入 live：之后只做可打断的过渡
-  function count(el) {
-    var to = +el.getAttribute("data-to"), dec = +(el.getAttribute("data-dec") || 0), t0 = performance.now(), D = 900;
-    if (RM || !isFinite(to)) { el.textContent = to.toFixed(dec); return; }
-    (function step(t) { var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); })(t0);
-  }
-  whenIn($all("[data-count]"), count);
-  var links = $all(".nav nav a"), secMap = {};
-  links.forEach(function (a) { var id = a.getAttribute("href").slice(1), s = document.getElementById(id); if (s) secMap[id] = a; });
-  if ("IntersectionObserver" in window) {
-    var nav = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { links.forEach(function (a) { a.classList.remove("on"); }); var a = secMap[e.target.id]; if (a) { a.classList.add("on"); } } }); }, { rootMargin: "-40% 0px -55% 0px" });
-    Object.keys(secMap).forEach(function (id) { nav.observe(document.getElementById(id)); });
-  }
-
+  // 图表第一次进入视口时带一次动画（page.js 派发）；之后改宽度只重画、不重播
+  var seen = false;
+  document.addEventListener("ep:seen", function () { if (!seen) { seen = true; refresh(true); } });
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { move(tabs.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0]); refresh(); }, 150); });
   fill();
-  var lastTab = document.getElementById(load("tab", "t-one")); sel(lastTab || tabs[0]);
+  var lastTab = document.getElementById(load("tab", "t-one"));
+  thumb.style.transition = "none"; sel(lastTab || tabs[0]); // 第一帧直接到位，不从左侧滑过来
+  requestAnimationFrame(function () { requestAnimationFrame(function () { thumb.style.transition = ""; }); });
 })();
