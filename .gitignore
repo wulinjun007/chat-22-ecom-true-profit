@@ -1,5 +1,5 @@
 node_modules/
+tests/node_modules/
 trials/.venv/
-__pycache__/
 screenshots/
 .DS_Store

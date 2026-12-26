@@ -18,11 +18,11 @@
 - 17:28 建 gh-pages 分支（来自 main 3a12c79）
 - 17:31 线上 UI 测试与 HEAD 全部通过，写入 trials/VERIFY.md 并重新渲染
 
-## 改版：Apple 发布会语言（2026-12-18，上海时间）
-- [x] 调研：appleslides.com（Bento 网格）、apple.com.cn 样式表实测 token、Apple HIG Motion、GitHub 设计体系 Top 50（gh api 实测）、全球口径来源（Shopify / Amazon / IBCS+ISO 24896）
-- [x] 设计系统：styles.css 深浅双主题、charts.js 三档画布、_tool.html 重写、app.js 重写（标签滑块、滚动揭示、减少动效）
-- [x] 构建器 build.mjs（index.html / report.md / media SVG 同一份内容）；_content.mjs 12 章（新增「全球口径」「设计参考」）
-- [x] 数据：data/design-systems.json 50 行、data/related-projects.json 17 行；删除 _content.py、assets/img-data.js
-- [x] 去 AI 味第 6–12 轮 → iterations/ROUND_LOG.md
-- [x] 测试：核心 22/22，界面 58/58（本地 + 线上），axe 六标签页 0 违规
-- [x] 推送 67ca8b8（改版）、afa9674（线上验证）；main 与 gh-pages 同一提交，Pages 已发布
+## 改版（2026-12-17 22:50 → 12-18 01:45，上海时间）
+- [x] 分支 redesign-apple-bento；Apple 发布会式黑底 bento 重做 index.html / styles.css，新增 charts.js、page.js、data/repos.js（含 12 个补充候选）
+- [x] 调研：Top 50 设计系统（gh api 星数+许可）、7 套动效令牌源码原文、apssieslides.com 样式表；全球对照 6 个平台美国站官方费率 + 4 个基准（Census / NRF / NYU Stern）全部带来源
+- [x] 12 个补充仓库元数据核验（星数、最新提交、LICENSE 原文）
+- [x] 清理：删除首版生成器（_content.py / _template.html / _tool.html）、报纸风 SVG（media/）、不搭的报纸风头图；assets/img-data.js 只留「退货包裹」
+- [x] 测试：core 22/22、charts 21/21、ui 56/56（axe 0 违规、390px 0 溢出）
+- [x] 部署：用户选择「并存预览」——分支 redesign-apple-bento 已推送（98769d9）；gh-pages 追加 bento/ 目录（c924a51，快进，不动首页 4312f9e）；线上 /bento/ UI 测试 56/56、HEAD 全 200
+- [x] 2026-12-26 用户决定：本版替换主站——main 与 gh-pages 根目录同步（取代 4312f9e，历史保留）；旧 /bento/ 改为跳转；同步更新个人网站合集 wulinjun007/wulinjun007（截图 + 描述 + sync-gallery）
